@@ -8,6 +8,13 @@ export const fakeApi = [
         year: 3,
         price: 40,
         description: "Tłumaczę granice, pochodne i całki na przykładach z kolokwiów. Pomagam też z podstawami programowania w C i Pythonie.",
+        active: {
+            day: {
+                "pon": {
+                    time: 1600
+                }
+            }
+        }
     },
     {
         id: 2,

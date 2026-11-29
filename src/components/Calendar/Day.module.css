@@ -1,0 +1,15 @@
+.element{
+    border: 3px solid transparent;
+    background-color: var(--surface);
+    font-size: var(--fs-l);
+    padding: 15px;
+}
+.active:hover{
+    border: 3px solid var(--accent);
+}
+.active{
+    border: 3px solid var(--border);
+}
+.selected{
+    background-color: var(--accent);
+}

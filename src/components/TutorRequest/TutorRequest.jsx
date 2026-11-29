@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import styles from './TutorRequest.module.css'
 import Calendar from '../Calendar/Calendar'
 import { Send } from 'lucide-react'
@@ -24,6 +24,7 @@ const TutorRequest = ({ requestVisible, setRequestVisible, tutor }) => {
         e.preventDefault()
     }
 
+
     if (!requestVisible) return
     return (
         <div className={styles.request}>
@@ -45,7 +46,7 @@ const TutorRequest = ({ requestVisible, setRequestVisible, tutor }) => {
 
                     <div className={styles.calendar}>
                         <p className={styles.calendarTitle}>Termin:</p>
-                        <Calendar />
+                        <Calendar active={tutor.active} />
                     </div>
 
                     <div className={styles.inputs}>

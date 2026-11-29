@@ -5,7 +5,6 @@ import { useState } from 'react'
 import TutorRequest from '../TutorRequest/TutorRequest'
 
 const DetailsPanel = ({ tutor }) => {
-
     const [requestVisible, setRequestVisible] = useState(false)
     return (
         <div className={styles.info}>
@@ -24,7 +23,7 @@ const DetailsPanel = ({ tutor }) => {
             </div>
             <div className={styles.main}>
                 <p className={styles.description}>{`"${tutor.description}"`}</p>
-                <Calendar />
+                <Calendar active={tutor.active}/>
             </div>
             <div className={styles.footer}>
                 <button className={styles.submit} onClick={() => setRequestVisible(!requestVisible)}>
