@@ -1,0 +1,29 @@
+.loginPage{
+    background: var(--bg);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-size: var(--fs-xl);
+    gap: 15px;
+}
+
+.textInput{
+    background-color: var(--surface);
+    font-size: var(--fs-xl);
+    outline: none;
+    border: 2px solid var(--border);
+}
+.inputButton{
+    background-color: var(--surface);
+    font-size: var(--fs-xl);
+    outline: none;
+    border: 2px solid var(--border);
+}
+.buttons{
+    display: flex;
+    gap: 20px;
+}

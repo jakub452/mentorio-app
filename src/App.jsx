@@ -2,27 +2,33 @@ import { Navigate, Route, Routes } from 'react-router'
 import Main from './pages/Main'
 import Navbar from './components/Navbar/Navbar'
 import { useState } from 'react'
+import LoginPage from './pages/LoginPage/LoginPage'
 
 function App() {
-  const [logged, setLogged] = useState('teacher')
-  
+  const [logged, setLogged] = useState(null)
+
   const pages = {
-    home: <Main logged={logged}/>
+    home: <Main logged={logged} />
   }
 
   return (
     <div>
-      <Navbar pages={pages} logged={logged} setLogged={setLogged}/>
+      {
+        logged && (
+          <Navbar pages={pages} logged={logged} setLogged={setLogged} />
+
+        )
+      }
       <Routes>
-        <Route path="/" element={<Navigate to={'/home'} replace/>} />
+        <Route path='/login' element={logged ? <Navigate to='/home' replace /> : <LoginPage setLogged={setLogged} />} />
+        <Route path="/" element={<Navigate to={'/home'} replace />} />
         {
           Object.entries(pages).map(([name, element]) => (
-            <Route key={name} path={`/${name}`} element={element}/>
+            <Route key={name} path={`/${name}`} element={logged ? element : <Navigate to={"/login"} replace />} />
           ))
         }
-      <Route path='*' element={<Navigate to={'/home'} replace />} />
+        <Route path='*' element={<Navigate to={logged ? "/home" : "/login"} replace />} />
       </Routes>
-
     </div>
   )
 }
