@@ -5,7 +5,7 @@ import { useState } from 'react'
 import LoginPage from './pages/LoginPage/LoginPage'
 
 function App() {
-  const [logged, setLogged] = useState(null)
+  const [logged, setLogged] = useState(() => localStorage.getItem('logged'))
 
   const pages = {
     home: <Main logged={logged} />

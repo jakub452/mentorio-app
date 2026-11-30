@@ -22,8 +22,18 @@
     font-size: var(--fs-xl);
     outline: none;
     border: 2px solid var(--border);
+    cursor: pointer;
 }
 .buttons{
     display: flex;
     gap: 20px;
+}
+.inputButton:hover{
+    border: 2px solid var(--accent);
+}
+.textInput:hover{
+    border: 2px solid var(--accent);
+}
+.textInput:focus{
+    border: 2px solid var(--accent);
 }

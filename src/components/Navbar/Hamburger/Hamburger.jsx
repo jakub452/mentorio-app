@@ -25,24 +25,16 @@ const Hamburger = ({ pages, isVisible, setIsVisible, logged, setLogged }) => {
     }
     return (
         <div className={styles.hamburger} ref={ref}>
-            {/* {
-                Object.keys(pages).map(name => (
-                    <button className={styles.hamburgerButton} key={name} onClick={() => navigate(name)}>
-                        {name}
-                    </button>
-                ))
-            } */}
+
             <p>logged as: {logged}</p>
-            <button 
-            className={styles.button}
-            onClick={() => { 
-                if(logged === 'user') {
-                    setLogged('teacher')
-                } else {
-                    setLogged('user')
-                }
-            }}>
-                {`switch`}
+            <button
+                className={styles.button}
+                onClick={() => {
+                    localStorage.removeItem('logged')
+                    setLogged(null)
+                    navigate('/login')
+                }}>
+                {`wyloguj`}
             </button>
         </div>
     )
