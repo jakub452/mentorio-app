@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router'
 import styles from './Hamburger.module.css'
-const Hamburger = ({ pages, isVisible, setIsVisible }) => {
+const Hamburger = ({ pages, isVisible, setIsVisible, logged, setLogged }) => {
     const ref = useRef(null)
     const navigate = useNavigate()
 
@@ -25,13 +25,25 @@ const Hamburger = ({ pages, isVisible, setIsVisible }) => {
     }
     return (
         <div className={styles.hamburger} ref={ref}>
-            {
+            {/* {
                 Object.keys(pages).map(name => (
                     <button className={styles.hamburgerButton} key={name} onClick={() => navigate(name)}>
                         {name}
                     </button>
                 ))
-            }
+            } */}
+            <p>logged as: {logged}</p>
+            <button 
+            className={styles.button}
+            onClick={() => { 
+                if(logged === 'user') {
+                    setLogged('teacher')
+                } else {
+                    setLogged('user')
+                }
+            }}>
+                {`switch`}
+            </button>
         </div>
     )
 }

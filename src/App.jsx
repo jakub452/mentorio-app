@@ -1,16 +1,18 @@
 import { Navigate, Route, Routes } from 'react-router'
-import styles from './App.module.css'
 import Main from './pages/Main'
 import Navbar from './components/Navbar/Navbar'
+import { useState } from 'react'
 
 function App() {
+  const [logged, setLogged] = useState('teacher')
+  
   const pages = {
-    home: <Main />
+    home: <Main logged={logged}/>
   }
 
   return (
     <div>
-      <Navbar pages={pages} />
+      <Navbar pages={pages} logged={logged} setLogged={setLogged}/>
       <Routes>
         <Route path="/" element={<Navigate to={'/home'} replace/>} />
         {

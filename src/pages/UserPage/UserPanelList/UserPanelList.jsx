@@ -1,8 +1,8 @@
 import { ChevronRight } from 'lucide-react'
-import styles from './PanelList.module.css'
+import styles from './UserPanelList.module.css'
 
 
-const PanelList = ({ tutor, onSelect, isActive }) => {
+const UserPanelList = ({ tutor, onSelect, isActive }) => {
 
 
   return (
@@ -24,4 +24,4 @@ const PanelList = ({ tutor, onSelect, isActive }) => {
   )
 }
 
-export default PanelList
+export default UserPanelList

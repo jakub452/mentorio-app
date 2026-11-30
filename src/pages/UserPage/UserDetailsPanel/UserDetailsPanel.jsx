@@ -1,10 +1,10 @@
 import { Mail } from 'lucide-react'
-import Calendar from '../Calendar/Calendar'
-import styles from './DetailsPanel.module.css'
+import Calendar from '../../../components/Calendar/Calendar'
+import styles from './UserDetailsPanel.module.css'
 import { useState } from 'react'
-import TutorRequest from '../TutorRequest/TutorRequest'
+import TutorRequest from './TutorRequest/TutorRequest'
 
-const DetailsPanel = ({ tutor }) => {
+const UserDetailsPanel = ({ tutor }) => {
     const [requestVisible, setRequestVisible] = useState(false)
     const [selectedDate, setSelectedDate] = useState(null)
 
@@ -36,4 +36,4 @@ const DetailsPanel = ({ tutor }) => {
     )
 }
 
-export default DetailsPanel
+export default UserDetailsPanel

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import styles from './TutorRequest.module.css'
-import Calendar from '../Calendar/Calendar'
+import Calendar from '../../../../components/Calendar/Calendar'
 import { Send } from 'lucide-react'
 
 const TutorRequest = ({ requestVisible, setRequestVisible, tutor, selectedDate, setSelectedDate }) => {
