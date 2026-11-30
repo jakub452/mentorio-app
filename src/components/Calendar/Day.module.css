@@ -9,6 +9,7 @@
 }
 .active{
     border: 3px solid var(--border);
+    cursor: pointer;
 }
 .selected{
     background-color: var(--accent);

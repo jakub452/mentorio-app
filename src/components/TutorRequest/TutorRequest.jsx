@@ -3,7 +3,7 @@ import styles from './TutorRequest.module.css'
 import Calendar from '../Calendar/Calendar'
 import { Send } from 'lucide-react'
 
-const TutorRequest = ({ requestVisible, setRequestVisible, tutor }) => {
+const TutorRequest = ({ requestVisible, setRequestVisible, tutor, selectedDate, setSelectedDate }) => {
     const ref = useRef(null)
     useEffect(() => {
         const handleClick = e => {
@@ -22,6 +22,20 @@ const TutorRequest = ({ requestVisible, setRequestVisible, tutor }) => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
+
+        const formData = new FormData(e.target)
+
+        const data = {
+            mode: formData.get('mode'),
+            time: formData.get('time'),
+            description: formData.get('description'),
+            selectedDate
+        }
+
+        console.log(data)
+        setRequestVisible(false)
+        e.target.reset()
+        setSelectedDate(null)
     }
 
 
@@ -46,7 +60,7 @@ const TutorRequest = ({ requestVisible, setRequestVisible, tutor }) => {
 
                     <div className={styles.calendar}>
                         <p className={styles.calendarTitle}>Termin:</p>
-                        <Calendar active={tutor.active} />
+                        <Calendar active={tutor.active} selectedDate={selectedDate} setSelectedDate={setSelectedDate}/>
                     </div>
 
                     <div className={styles.inputs}>

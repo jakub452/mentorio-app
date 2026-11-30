@@ -6,9 +6,11 @@ import TutorRequest from '../TutorRequest/TutorRequest'
 
 const DetailsPanel = ({ tutor }) => {
     const [requestVisible, setRequestVisible] = useState(false)
+    const [selectedDate, setSelectedDate] = useState(null)
+
     return (
         <div className={styles.info}>
-            <TutorRequest requestVisible={requestVisible} setRequestVisible={setRequestVisible} tutor={tutor}/>
+            <TutorRequest requestVisible={requestVisible} setRequestVisible={setRequestVisible} tutor={tutor} selectedDate={selectedDate} setSelectedDate={setSelectedDate}/>
             <div className={styles.top}>
                 <div className={styles.left}>
                     <img className={styles.icon} src={tutor.image} alt={`${tutor.name}'s image`} />
@@ -23,7 +25,7 @@ const DetailsPanel = ({ tutor }) => {
             </div>
             <div className={styles.main}>
                 <p className={styles.description}>{`"${tutor.description}"`}</p>
-                <Calendar active={tutor.active}/>
+                <Calendar active={tutor.active} selectedDate={selectedDate} setSelectedDate={setSelectedDate}/>
             </div>
             <div className={styles.footer}>
                 <button className={styles.submit} onClick={() => setRequestVisible(!requestVisible)}>

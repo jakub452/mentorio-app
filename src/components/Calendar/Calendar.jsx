@@ -1,16 +1,11 @@
 import { useEffect, useState } from 'react';
 import styles from './Calendar.module.css'
 import Day from './Day'
-const Calendar = ({ active }) => {
+const Calendar = ({ active, selectedDate, setSelectedDate }) => {
 
   const times = [1400, 1600, 1800, 2000];
   const days = ["pon", "wt", "sr", "cz", "pia", "so", "nd"]
 
-  const [selected, setSelected] = useState()
-
-  useEffect(() => {
-    console.log(selected)
-  }, [selected])
 
 
   return (
@@ -30,7 +25,7 @@ const Calendar = ({ active }) => {
             <div className={`${styles.times}`} key={i}>
               {
                 times.map((time, i) => (
-                  <Day time={time} key={i} day={day} active={active} onSelect={() => setSelected({time, day})} selected={selected}/>
+                  <Day time={time} key={i} day={day} active={active} onSelect={() => {if(active.day[day]?.time === time) setSelectedDate({ time, day })}} selectedDate={selectedDate} />
                 ))
               }
             </div>

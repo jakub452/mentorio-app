@@ -5,7 +5,7 @@ import Navbar from './components/Navbar/Navbar'
 
 function App() {
   const pages = {
-    home: <Main />,
+    home: <Main />
   }
 
   return (
