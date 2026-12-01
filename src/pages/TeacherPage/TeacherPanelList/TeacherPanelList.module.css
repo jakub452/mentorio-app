@@ -2,11 +2,6 @@
     width: 70px;
 }
 
-
-.card:nth-of-type(odd) {
-    background-color: var(--surface);
-}
-
 .left {
     display: flex;
     align-items: center;
@@ -32,12 +27,14 @@
     width: 100px;
     line-height: 1;
 }
-.info{
+
+.info {
     display: flex;
     align-items: start;
     justify-content: center;
     flex-direction: column;
 }
+
 .price {
     font-size: var(--fs-l);
 }
@@ -60,10 +57,12 @@
     width: 100%;
     cursor: pointer;
 }
-.button:hover{
+
+.button:hover {
     outline: 1px solid var(--border);
 }
-.active{
+
+.active {
     outline: 1px solid var(--border);
     border-left: 3px solid var(--accent);
     background-color: var(--surface);

@@ -3,10 +3,6 @@
 }
 
 
-.card:nth-of-type(odd) {
-    background-color: var(--surface);
-}
-
 .left {
     display: flex;
     align-items: center;

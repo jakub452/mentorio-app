@@ -8,9 +8,7 @@ const UserPage = () => {
     const [filter, setFilter] = useState("Wszystko");
     const [selected, setSelected] = useState()
 
-
     const options = [...new Set(list.map(t => t.major))].sort()
-    // ['Chemia', 'Fizyka', 'Informatyka', 'Matematyka']
 
     const filteredList = filter === "Wszystko" ? list : list.filter(i => i.major === filter)
     const tutor = filteredList.find(t => t.id === selected) ?? filteredList.at(0)

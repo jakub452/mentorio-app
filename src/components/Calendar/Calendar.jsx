@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import styles from './Calendar.module.css'
 import Day from './Day'
 const Calendar = ({ active, selectedDate, setSelectedDate }) => {

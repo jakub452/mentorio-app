@@ -1,10 +1,8 @@
 import styles from './TeacherDetailsPanel.module.css'
-import { useState } from 'react'
 import logo from '../../../assets/logo/mentorio-znak.svg'
 import { Check, X } from 'lucide-react'
 
 const TeacherDetailsPanel = ({ request }) => {
-    const [requestVisible, setRequestVisible] = useState(false)
 
     return (
         <div className={styles.info}>
@@ -25,11 +23,11 @@ const TeacherDetailsPanel = ({ request }) => {
                 <p className={styles.description}>{`${request.description}`}</p>
             </div>
             <div className={styles.footer}>
-                <button className={`${styles.submit} ${styles.accept}`} onClick={() => setRequestVisible(!requestVisible)}>
+                <button className={`${styles.submit} ${styles.accept}`}>
                     <Check />
                     Akceptuj
                 </button>
-                <button className={`${styles.submit} ${styles.decline}`} onClick={() => setRequestVisible(!requestVisible)}>
+                <button className={`${styles.submit} ${styles.decline}`}>
                     <X />
                     Odrzuć
                 </button>

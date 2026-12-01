@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import styles from './TutorRequest.module.css'
 import Calendar from '../../../../components/Calendar/Calendar'
 import { Send } from 'lucide-react'
@@ -17,7 +17,11 @@ const TutorRequest = ({ requestVisible, setRequestVisible, tutor, selectedDate, 
             }
         }
         document.addEventListener('keydown', handleKey)
-        document.addEventListener('mouseup', handleClick)
+        document.addEventListener('mousedown', handleClick)
+        return () => {
+            document.removeEventListener('keydown', handleKey)
+            document.removeEventListener('mousedown', handleClick)
+        }
     }, [])
 
     const handleSubmit = (e) => {
@@ -26,6 +30,7 @@ const TutorRequest = ({ requestVisible, setRequestVisible, tutor, selectedDate, 
         const formData = new FormData(e.target)
 
         const data = {
+            email: localStorage.getItem('email'),
             mode: formData.get('mode'),
             time: formData.get('time'),
             description: formData.get('description'),
@@ -38,12 +43,11 @@ const TutorRequest = ({ requestVisible, setRequestVisible, tutor, selectedDate, 
         setSelectedDate(null)
     }
 
-
     if (!requestVisible) return
     return (
         <div className={styles.request}>
             <div ref={ref} className={styles.requestCard}>
-                <form action="" method='post' className={styles.form} onSubmit={handleSubmit}>
+                <form className={styles.form} onSubmit={handleSubmit}>
                     <h2 className={styles.title}>Poproś o spotkanie</h2>
                     <p className={styles.subTitle}>Pola * są obowiązkowe</p>
                     <div className={styles.formInfo}>
@@ -57,21 +61,17 @@ const TutorRequest = ({ requestVisible, setRequestVisible, tutor, selectedDate, 
                             <p className={styles.major}>{tutor.major}</p>
                         </div>
                     </div>
-
                     <div className={styles.calendar}>
                         <p className={styles.calendarTitle}>Termin:</p>
-                        <Calendar active={tutor.active} selectedDate={selectedDate} setSelectedDate={setSelectedDate}/>
+                        <Calendar active={tutor.active} selectedDate={selectedDate} setSelectedDate={setSelectedDate} />
                     </div>
-
                     <div className={styles.inputs}>
                         <div className={styles.top}>
                             <fieldset className={styles.fieldset}>
                                 <legend>Forma zajęć *</legend>
-                                <label><input type="radio" name="mode" id="mode" value={'online'} defaultChecked />Online</label>
-                                <label><input type="radio" name="mode" id="mode" value={'irl'} />Stacjonarnie</label>
+                                <label><input type="radio" name="mode" value={'online'} defaultChecked />Online</label>
+                                <label><input type="radio" name="mode" value={'irl'} />Stacjonarnie</label>
                             </fieldset>
-
-
                             <div className={styles.time}>
                                 <label htmlFor="time">Czas trwania: *</label>
                                 <select name="time" id="time" required defaultValue='60'>
@@ -80,12 +80,7 @@ const TutorRequest = ({ requestVisible, setRequestVisible, tutor, selectedDate, 
                                     <option value="90">90 min</option>
                                 </select>
                             </div>
-
-
-
-
                         </div>
-
                         <div className={styles.bottom}>
                             <div className={styles.textareaContainer}>
                                 <label htmlFor="description">Z czym potrzebujesz pomocy? *</label>
