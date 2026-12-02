@@ -32,8 +32,7 @@ const Hamburger = ({ isVisible, setIsVisible, auth }) => {
     }
     return (
         <div className={styles.hamburger} ref={ref}>
-
-            <p>logged as: {logged} {email}</p>
+            <p className={styles.email}>{email ? email : "Zaloguj się aby wyświetlić profil"}</p>
             <button
                 className={styles.button}
                 onClick={() => {
@@ -42,8 +41,11 @@ const Hamburger = ({ isVisible, setIsVisible, auth }) => {
                     setLogged(null)
                     setEmail(null)
                     navigate('/login')
+                    setIsVisible(false)
                 }}>
-                {`wyloguj`}
+                {
+                    logged ? 'Wyloguj' : 'Zaloguj'
+                }
             </button>
         </div>
     )

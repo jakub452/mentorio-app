@@ -1,8 +1,7 @@
 .loginPage{
     background: var(--bg);
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
+    width: 500px;
+    height: 500px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -10,12 +9,24 @@
     font-size: var(--fs-xl);
     gap: 15px;
 }
+.title{
+    font-size: var(--fs-xxl);
+    font-weight: bold;
+
+}
+.subTitle{
+    font-size: var(--fs-m);
+}
 
 .textInput{
     background-color: var(--surface);
     font-size: var(--fs-xl);
     outline: none;
     border: 2px solid var(--border);
+    width: 400px;
+    border-radius: 8px;
+    padding: 5px;
+
 }
 .inputButton{
     background-color: var(--surface);
@@ -23,10 +34,19 @@
     outline: none;
     border: 2px solid var(--border);
     cursor: pointer;
+    border-radius: 16px;
+    padding: 10px;
+
 }
 .buttons{
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    width: 400px;
+    gap: 10px;
+}
+.inputButton:nth-child(1){
+    background-color: var(--accent);
+    color: var(--on-accent);
 }
 .inputButton:hover{
     border: 2px solid var(--accent);

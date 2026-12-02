@@ -1,8 +1,30 @@
 .main{
-    background-color: var(--bg);
+    height: 95vh;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: calc(100vh - 50px);
+    flex-direction: column;
+    justify-content: space-evenly;
+    width: 1500px;
 }
+.landingpage{
+    display: flex;
+    gap: 20px;
+    justify-content: start;
+    align-items: center;
+    border: 1px solid var(--border);
+    padding: 20px;
+    font-size: var(--fs-l);
 
+}
+.landingpage a{
+    color: var(--text);
+}
+.list{
+    display: flex;
+    gap: 20px;
+}
+.title{
+    font-size: var(--fs-xl);
+}
+.outlet{
+    height: 80vh;
+}

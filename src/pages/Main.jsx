@@ -1,19 +1,21 @@
+import { Link } from 'react-router'
+import { Outlet } from "react-router";
 import styles from './Main.module.css'
-import TeacherPage from './TeacherPage/TeacherPage'
-import UserPage from './UserPage/UserPage'
-
-
 const Main = ({ logged }) => {
-
   return (
     <div className={styles.main}>
-      {
-        logged === 'user' ? (
-          <UserPage />
-        ) : (
-          <TeacherPage />
-        )
-      }
+      <div className={styles.landingpage}>
+        <p className={styles.title}>
+          Skróty:
+        </p>
+        <div className={styles.list}>
+          <Link to={'/home/user'}>Wyświetl korepetytorów</Link>
+          { logged === 'teacher' && <Link to={'/home/teacher'}>Wyświetl Prośby</Link> }
+        </div>
+      </div>
+      <div className={styles.outlet}>
+        <Outlet />
+      </div>
     </div>
   )
 }

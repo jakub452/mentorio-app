@@ -11,12 +11,12 @@ const Navbar = ({ auth }) => {
     return (
         <div className={styles.navbar}>
             <div className={styles.wrapper}>
-                <img src={logo} alt="Mentorio - strona główna" className={styles.logo} onClick={() => {navigate("/")}}/>
+                <img src={logo} alt="Mentorio - strona główna" className={styles.logo} onClick={() => {navigate("/")}}/>                    
                 <div className={styles.user}>
-                    <User className={styles.icon} size={40} onClick={() => setIsVisible(true)}/>
+                    <User className={styles.icon} size={40} onClick={() => setIsVisible(!isVisible)}/>
                     <Hamburger isVisible={isVisible} setIsVisible={setIsVisible} auth={auth}/>
                 </div>
-            </div>
+            </div>            
         </div>
     )
 }

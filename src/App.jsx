@@ -3,28 +3,33 @@ import Main from './pages/Main'
 import Navbar from './components/Navbar/Navbar'
 import { useState } from 'react'
 import LoginPage from './pages/LoginPage/LoginPage'
+import styles from './App.module.css'
+import UserPage from './pages/UserPage/UserPage'
+import TeacherPage from './pages/TeacherPage/TeacherPage'
 
 function App() {
   const [logged, setLogged] = useState(() => localStorage.getItem('logged'))
   const [email, setEmail] = useState(() => localStorage.getItem('email'))
-  
 
   return (
     <div>
-      {
-        logged && (
-          <Navbar auth={{logged, setLogged, email, setEmail}}/>
+      <Navbar auth={{ logged, setLogged, email, setEmail }} />
+      <div className={styles.hero}>
+        <Routes>
+          <Route path='/login' element={<LoginPage setLogged={setLogged} setEmail={setEmail} />} />
+          <Route path='/home' element={<Main logged={logged}/>} >
+            <Route path='user' element={<UserPage />} />
+            <Route path='teacher' element={<TeacherPage />} />
+          </Route>
 
-        )
-      }
-      <Routes>
-        <Route path='/login' element={logged ? <Navigate to='/home' replace /> : <LoginPage setLogged={setLogged} setEmail={setEmail}/>} />
-        <Route path="/" element={<Navigate to={'/home'} replace />} />
-        
-        <Route path={`/home`} element={logged ? <Main logged={logged}/> : <Navigate to={"/login"} replace />} />
 
-        <Route path='*' element={<Navigate to={logged ? "/home" : "/login"} replace />} />
-      </Routes>
+
+          <Route path="/" element={<Navigate to={'/home'} />} />
+        </Routes>
+      </div>
+
+
+
     </div>
   )
 }
