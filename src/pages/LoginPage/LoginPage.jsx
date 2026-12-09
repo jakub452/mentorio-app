@@ -5,12 +5,20 @@ import styles from './LoginPage.module.css'
 const LoginPage = ({ setLogged, setEmail }) => {
   const navigate = useNavigate()
   const [inputEmail, setInputEmail] = useState(() => localStorage.getItem('email') || '')
+  const [error, setError] = useState('')
+  const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
   const handleLogin = (role) => {
+    const value = inputEmail.trim()
+    if(value && !emailRegEx.test(value)){
+      setError('Wpisano niewłaściwy email');
+      return
+    }
+    setError('')
     localStorage.setItem('logged', role)
-    localStorage.setItem('email', inputEmail.trim())
+    localStorage.setItem('email', value)
     setLogged(role)
-    setEmail(inputEmail.trim())
+    setEmail(value)
     navigate(role === 'teacher' ? '/zgloszenia' : '/korepetytorzy')
   }
 
@@ -32,7 +40,7 @@ const LoginPage = ({ setLogged, setEmail }) => {
             id="login-email"
             placeholder="np. anna.nowak@student.edu.pl"
             className={styles.textInput}
-            autoComplete="email"
+            autoComplete="off"
             value={inputEmail}
             onChange={(e) => setInputEmail(e.target.value)}
           />

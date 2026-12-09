@@ -5,6 +5,7 @@ import logoDark from '../../assets/logo/mentorio-logo-ciemne-tlo.svg'
 import logoLight from '../../assets/logo/mentorio-logo.svg'
 import Hamburger from './Hamburger/Hamburger'
 import styles from './Navbar.module.css'
+import ChangeTheme from './ChangeTheme'
 
 const Navbar = ({ auth }) => {
   const [isVisible, setIsVisible] = useState(false)
@@ -30,26 +31,30 @@ const Navbar = ({ auth }) => {
           <NavLink to="/formularz" className={navLinkClass}>
             Umów spotkanie
           </NavLink>
-          <NavLink to="/zgloszenia" className={navLinkClass}>
-            Panel nauczyciela
-          </NavLink>
+          {
+            (auth.logged === 'teacher' ? (<NavLink to="/zgloszenia" className={navLinkClass}>
+              Panel nauczyciela
+            </NavLink>) : '')
+          }
         </nav>
-
-        <div className={styles.user}>
-          <button
-            type="button"
-            className={styles.userButton}
-            aria-label="Menu konta"
-            aria-expanded={isVisible}
-            onMouseDown={(e) => e.stopPropagation()}
-            onClick={() => setIsVisible((prev) => !prev)}
-          >
-            <User size={22} />
-            <span className={styles.userLabel}>
-              {auth?.logged ? (auth.logged === 'teacher' ? 'Nauczyciel' : 'Uczeń') : 'Konto'}
-            </span>
-          </button>
-          <Hamburger isVisible={isVisible} setIsVisible={setIsVisible} auth={auth} />
+        <div className={styles.right}>
+          <ChangeTheme auth={auth} />
+          <div className={styles.user}>
+            <button
+              type="button"
+              className={styles.secondaryButton}
+              aria-label="Menu konta"
+              aria-expanded={isVisible}
+              onMouseDown={(e) => e.stopPropagation()}
+              onClick={() => setIsVisible((prev) => !prev)}
+            >
+              <User size={24} />
+              <span className={styles.userLabel}>
+                {auth?.logged ? (auth.logged === 'teacher' ? 'Nauczyciel' : 'Uczeń') : 'Konto'}
+              </span>
+            </button>
+            <Hamburger isVisible={isVisible} setIsVisible={setIsVisible} auth={auth} />
+          </div>
         </div>
       </div>
     </header>

@@ -1,0 +1,20 @@
+.secondaryButton {
+  min-height: var(--touch);
+  padding: 0 10px;
+  border-radius: var(--radius-s);
+  border: none;
+  background-color: transparent;
+  color: var(--text);
+  font-size: var(--fs-s);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.secondaryButton:hover {
+  background-color: var(--surface-2);
+}

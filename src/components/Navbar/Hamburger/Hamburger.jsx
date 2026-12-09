@@ -5,7 +5,7 @@ import styles from './Hamburger.module.css'
 
 const Hamburger = ({ isVisible, setIsVisible, auth }) => {
   const ref = useRef(null)
-  const { logged, setLogged, email, setEmail, theme, setTheme } = auth
+  const { logged, setLogged, email, setEmail } = auth
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -35,10 +35,7 @@ const Hamburger = ({ isVisible, setIsVisible, auth }) => {
     return null
   }
 
-  const cycleTheme = () => {
-    const next = theme === 'light' ? 'dark' : theme === 'dark' ? 'auto' : 'light'
-    setTheme(next)
-  }
+
 
   return (
     <div className={styles.hamburger} ref={ref} role="menu">
@@ -51,13 +48,10 @@ const Hamburger = ({ isVisible, setIsVisible, auth }) => {
             {email && <p className={styles.email}>{email}</p>}
           </>
         ) : (
-          <p className={styles.role}>Tryb gościa (wszystkie widoki otwarte)</p>
+          <p className={styles.role}>Nie jesteś zalogowany/a</p>
         )}
       </div>
 
-      <button type="button" className={styles.secondaryButton} onClick={cycleTheme}>
-        Motyw: {theme === 'dark' ? 'ciemny' : theme === 'light' ? 'jasny' : 'systemowy'}
-      </button>
 
       {logged ? (
         <button

@@ -20,7 +20,7 @@ function ScrollToTop() {
 function App() {
   const [logged, setLogged] = useState(() => localStorage.getItem('logged'))
   const [email, setEmail] = useState(() => localStorage.getItem('email'))
-  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'auto')
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') ? localStorage.getItem('theme') : 'dark')
 
   useEffect(() => {
     const root = document.documentElement
