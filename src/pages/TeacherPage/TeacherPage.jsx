@@ -1,31 +1,80 @@
+import { useEffect, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router'
+import { getRequestById, requests } from '../../api/fakeRequests'
+import TeacherPanelList from './TeacherPanelList/TeacherPanelList'
+import TeacherDetailsPanel from './TeacherDetailsPanel/TeacherDetailsPanel'
 import styles from './TeacherPage.module.css'
-import { requests } from '../../api/fakeRequests';
-import { useState } from 'react';
-import TeacherPanelList from './TeacherPanelList/TeacherPanelList';
-import TeacherDetailsPanel from './TeacherDetailsPanel/TeacherDetailsPanel';
 
 const TeacherPage = () => {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const [decisions, setDecisions] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('decisions')) || {}
+    } catch {
+      return {}
+    }
+  })
 
-    const [selected, setSelected] = useState()
+  useEffect(() => {
+    localStorage.setItem('decisions', JSON.stringify(decisions))
+  }, [decisions])
 
+  const activeRequest = id ? getRequestById(id) : requests[0]
 
-    const request = requests.find(t => t.id === selected) ?? requests.at(0)
+  const handleDecision = (requestId, status) => {
+    setDecisions((prev) => ({ ...prev, [requestId]: status }))
+  }
 
-
+  if (!activeRequest) {
     return (
-        <div className={styles.wrapper}>
-            <div className={styles.panel}>
-                {
-                    requests.map(r => (
-                        <TeacherPanelList key={r.id} request={r} onSelect={() => setSelected(r.id)} isActive={r.id === request.id} />
-                    ))
-                }
-            </div>
-            <div className={styles.panel}>
-                <TeacherDetailsPanel request={request} />
-            </div>
-        </div>
+      <div className={styles.notFound}>
+        <h1 className={styles.notFoundTitle}>Nie znaleziono zgłoszenia</h1>
+        <p className={styles.notFoundDesc}>
+          Zgłoszenie <strong>#{id}</strong> nie istnieje.
+        </p>
+        <Link to="/zgloszenia" className={styles.notFoundLink}>
+          Wróć do listy zgłoszeń
+        </Link>
+      </div>
     )
+  }
+
+  return (
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <div>
+          <h1 className={styles.title}>Panel nauczyciela — zgłoszenia</h1>
+          <p className={styles.subtitle}>
+            Przeglądaj prośby uczniów wczytane z <code>requests.json</code>. Kliknięcie zgłoszenia aktualizuje adres URL.
+          </p>
+        </div>
+        <p className={styles.counter}>Zgłoszeń: <strong>{requests.length}</strong></p>
+      </header>
+
+      <div className={styles.wrapper}>
+        <section className={styles.listPanel} aria-label="Lista zgłoszeń">
+          {requests.map((r) => (
+            <TeacherPanelList
+              key={r.id}
+              request={r}
+              status={decisions[r.id]}
+              onSelect={() => navigate(`/zgloszenia/${r.id}`)}
+              isActive={r.id === activeRequest.id}
+            />
+          ))}
+        </section>
+
+        <section className={styles.detailsPanel} aria-label="Szczegóły zgłoszenia">
+          <TeacherDetailsPanel
+            request={activeRequest}
+            status={decisions[activeRequest.id]}
+            onDecision={(status) => handleDecision(activeRequest.id, status)}
+          />
+        </section>
+      </div>
+    </div>
+  )
 }
 
 export default TeacherPage

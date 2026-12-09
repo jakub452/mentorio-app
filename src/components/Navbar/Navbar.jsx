@@ -1,24 +1,59 @@
 import { useState } from 'react'
-import styles from './Navbar.module.css'
-import logo from '../../assets/logo/mentorio-logo-ciemne-tlo.svg'
+import { Link, NavLink } from 'react-router'
 import { User } from 'lucide-react'
-import { useNavigate } from 'react-router'
+import logoDark from '../../assets/logo/mentorio-logo-ciemne-tlo.svg'
+import logoLight from '../../assets/logo/mentorio-logo.svg'
 import Hamburger from './Hamburger/Hamburger'
+import styles from './Navbar.module.css'
 
 const Navbar = ({ auth }) => {
-    const navigate = useNavigate()
-    const [isVisible, setIsVisible] = useState(false)
-    return (
-        <div className={styles.navbar}>
-            <div className={styles.wrapper}>
-                <img src={logo} alt="Mentorio - strona główna" className={styles.logo} onClick={() => {navigate("/")}}/>                    
-                <div className={styles.user}>
-                    <User className={styles.icon} size={40} onClick={() => setIsVisible(!isVisible)}/>
-                    <Hamburger isVisible={isVisible} setIsVisible={setIsVisible} auth={auth}/>
-                </div>
-            </div>            
+  const [isVisible, setIsVisible] = useState(false)
+
+  const navLinkClass = ({ isActive }) =>
+    isActive ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink
+
+  return (
+    <header className={styles.navbar}>
+      <div className={styles.wrapper}>
+        <Link to="/" className={styles.brand} aria-label="Mentorio — wróć na ekran startowy">
+          <img src={logoDark} alt="Mentorio" className={`${styles.logo} ${styles.logoDark}`} />
+          <img src={logoLight} alt="Mentorio" className={`${styles.logo} ${styles.logoLight}`} />
+        </Link>
+
+        <nav className={styles.nav} aria-label="Nawigacja główna">
+          <NavLink to="/" end className={navLinkClass}>
+            Start
+          </NavLink>
+          <NavLink to="/korepetytorzy" className={navLinkClass}>
+            Korepetytorzy
+          </NavLink>
+          <NavLink to="/formularz" className={navLinkClass}>
+            Umów spotkanie
+          </NavLink>
+          <NavLink to="/zgloszenia" className={navLinkClass}>
+            Panel nauczyciela
+          </NavLink>
+        </nav>
+
+        <div className={styles.user}>
+          <button
+            type="button"
+            className={styles.userButton}
+            aria-label="Menu konta"
+            aria-expanded={isVisible}
+            onMouseDown={(e) => e.stopPropagation()}
+            onClick={() => setIsVisible((prev) => !prev)}
+          >
+            <User size={22} />
+            <span className={styles.userLabel}>
+              {auth?.logged ? (auth.logged === 'teacher' ? 'Nauczyciel' : 'Uczeń') : 'Konto'}
+            </span>
+          </button>
+          <Hamburger isVisible={isVisible} setIsVisible={setIsVisible} auth={auth} />
         </div>
-    )
+      </div>
+    </header>
+  )
 }
 
 export default Navbar

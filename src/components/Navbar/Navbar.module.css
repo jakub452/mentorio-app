@@ -1,28 +1,154 @@
 .navbar {
-    background-color: var(--surface);
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .wrapper {
-    width: 1400px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  width: 100%;
+  max-width: var(--container);
+  min-height: var(--header-height);
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-s);
+  padding: 4px 2px;
 }
 
 .logo {
-    width: 200px;
-    cursor: pointer;
+  height: 34px;
+  width: auto;
+}
+
+.logoDark {
+  display: none;
+}
+
+.logoLight {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .logoDark {
+    display: block;
+  }
+  :global(:root:not([data-theme="light"])) .logoLight {
+    display: none;
+  }
+}
+
+:global(:root[data-theme="dark"]) .logoDark {
+  display: block;
+}
+
+:global(:root[data-theme="dark"]) .logoLight {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .logoDark {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .logoLight {
+  display: block;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-right: auto;
+}
+
+.navLink {
+  position: relative;
+  min-height: var(--touch);
+  padding: 0 12px;
+  border-radius: var(--radius-s);
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-s);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.navLink:hover {
+  color: var(--text);
+  background-color: var(--surface-2);
+}
+
+.navLinkActive,
+.navLinkActive:hover {
+  color: var(--accent);
+  background-color: var(--accent-soft);
 }
 
 .user {
-    position: relative;
+  position: relative;
 }
 
-.icon {
-    cursor: pointer;
+.userButton {
+  min-height: var(--touch);
+  padding: 0 14px 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-s);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
 
+.userButton svg {
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: 50%;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.userButton:hover,
+.userButton[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.userLabel {
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .wrapper {
+    padding: 10px 16px;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .navLink {
+    white-space: nowrap;
+  }
 }

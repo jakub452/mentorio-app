@@ -1,15 +1,117 @@
-
-.wrapper{
-    display: flex;
-    justify-content: space-around;
-    width: 1500px;
-    gap: 20px;
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.panel{
-    border: 2px solid var(--border);
-    width: 100%;
-    height: 800px;
-    overflow-y: scroll;
-    overflow: auto;
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+}
+
+.title {
+  font-size: var(--fs-xxl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.subtitle {
+  margin-top: 8px;
+  max-width: 70ch;
+  font-size: var(--fs-s);
+  color: var(--text-muted);
+}
+
+.counter {
+  font-size: var(--fs-s);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.counter strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-l);
+  color: var(--text);
+}
+
+.wrapper {
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.listPanel,
+.detailsPanel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+}
+
+.detailsPanel {
+  box-shadow: var(--shadow-m);
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
+}
+
+.listPanel {
+  max-height: 680px;
+  overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .detailsPanel {
+    position: static;
+  }
+
+  .listPanel {
+    max-height: 360px;
+  }
+}
+
+.notFound {
+  background-color: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-l);
+  padding: 56px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.notFoundTitle {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+}
+
+.notFoundDesc {
+  color: var(--text-muted);
+}
+
+.notFoundLink {
+  min-height: var(--control-h);
+  margin-top: 8px;
+  padding: 0 22px;
+  border-radius: var(--radius-m);
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+}
+
+.notFoundLink:hover {
+  background-color: var(--accent-hover);
 }

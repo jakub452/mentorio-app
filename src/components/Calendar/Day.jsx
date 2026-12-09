@@ -1,11 +1,24 @@
 import styles from './Day.module.css'
-const Day = ({ time, day, active, onSelect, selectedDate }) => {
-    const formatedTime = `${time.toString().slice(0,2)}:${time.toString().slice(2)}`
-    const isActive = active.day[day]?.time === time
-    const isSelected = selectedDate?.time === time && selectedDate?.day === day && isActive
+import { formatTimeValue } from './format'
+
+const Day = ({ time, day, dayLabel, isActive, onSelect, selectedDate }) => {
+  const formattedTime = formatTimeValue(time)
+  const isSelected =
+    isActive && selectedDate?.time === time && selectedDate?.day === day
 
   return (
-    <button type='button' className={`${styles.element} ${isActive ? styles.active : ''} ${isSelected ? styles.selected : ''}`} onClick={onSelect}>{formatedTime}</button>
+    <button
+      type="button"
+      disabled={!isActive}
+      aria-pressed={isSelected}
+      aria-label={`${dayLabel} ${formattedTime}${isActive ? ' — dostępny' : ' — niedostępny'}`}
+      className={`${styles.element} ${isActive ? styles.active : styles.disabled} ${
+        isSelected ? styles.selected : ''
+      }`}
+      onClick={onSelect}
+    >
+      {formattedTime}
+    </button>
   )
 }
 

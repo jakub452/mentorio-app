@@ -1,0 +1,71 @@
+.avatarImg {
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.placeholder {
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--surface-2);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 8px 8px;
+  border: 1.5px dashed var(--border-strong);
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px;
+}
+
+.sm {
+  width: 44px;
+  height: 44px;
+}
+
+.md {
+  width: 64px;
+  height: 64px;
+}
+
+.lg {
+  width: 120px;
+  height: 120px;
+}
+
+.initials {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.sm .initials {
+  font-size: var(--fs-s);
+}
+
+.md .initials {
+  font-size: var(--fs-l);
+}
+
+.lg .initials {
+  font-size: var(--fs-xl);
+}
+
+.noPhotoLabel {
+  font-size: 9px;
+  line-height: 1.1;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.lg .noPhotoLabel {
+  font-size: var(--fs-xs);
+  margin-top: 4px;
+}

@@ -1,59 +1,152 @@
-.loginPage{
-    background: var(--bg);
-    width: 500px;
-    height: 500px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    font-size: var(--fs-xl);
-    gap: 15px;
-}
-.title{
-    font-size: var(--fs-xxl);
-    font-weight: bold;
-
-}
-.subTitle{
-    font-size: var(--fs-m);
+.wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
 }
 
-.textInput{
-    background-color: var(--surface);
-    font-size: var(--fs-xl);
-    outline: none;
-    border: 2px solid var(--border);
-    width: 400px;
-    border-radius: 8px;
-    padding: 5px;
+.wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  pointer-events: none;
+}
 
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-m);
+  padding: var(--pad-card);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
-.inputButton{
-    background-color: var(--surface);
-    font-size: var(--fs-xl);
-    outline: none;
-    border: 2px solid var(--border);
-    cursor: pointer;
-    border-radius: 16px;
-    padding: 10px;
 
+.title {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text);
 }
-.buttons{
-    display: flex;
-    flex-direction: column;
-    width: 400px;
-    gap: 10px;
+
+.subtitle {
+  margin-top: -10px;
+  font-size: var(--fs-s);
+  color: var(--text-muted);
 }
-.inputButton:nth-child(1){
-    background-color: var(--accent);
-    color: var(--on-accent);
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-.inputButton:hover{
-    border: 2px solid var(--accent);
+
+.label {
+  font-size: var(--fs-s);
+  font-weight: 700;
+  color: var(--text);
 }
-.textInput:hover{
-    border: 2px solid var(--accent);
+
+.textInput {
+  min-height: var(--control-h);
+  padding: 0 14px;
+  border-radius: var(--radius-s);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: var(--fs-m);
+  transition: border-color 0.15s ease;
 }
-.textInput:focus{
-    border: 2px solid var(--accent);
+
+.textInput:hover {
+  border-color: var(--text);
+}
+
+.textInput:focus-visible {
+  border-color: var(--accent);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.primaryButton {
+  min-height: var(--control-h);
+  padding: 0 20px;
+  border-radius: var(--radius-m);
+  border: none;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+  font-size: var(--fs-m);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.primaryButton:hover {
+  background-color: var(--accent-hover);
+}
+
+.primaryButton:active,
+.secondaryButton:active {
+  transform: translateY(1px);
+}
+
+.secondaryButton {
+  min-height: var(--control-h);
+  padding: 0 20px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-m);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.secondaryButton:hover {
+  border-color: var(--text);
+}
+
+.backLink {
+  align-self: center;
+  min-height: var(--touch);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: var(--radius-s);
+  font-size: var(--fs-s);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.backLink:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .wrapper {
+    padding: 16px 0;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
 }

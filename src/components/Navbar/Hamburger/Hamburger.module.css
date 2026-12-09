@@ -1,32 +1,86 @@
-.hamburger{
-    position: absolute;
-    
-    z-index: 999;
-    padding: 20px;
-    min-width: 200px;
-    min-height: 50px;
-    background-color: var(--surface);
-    border: 1px solid var(--accent);
-    right: 0;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 10px;
-    font-size: var(--fs-l);
+.hamburger {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 200;
+  width: 260px;
+  padding: 8px;
+  border-radius: var(--radius-m);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-m);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transform-origin: top right;
+  animation: menuIn 0.14s ease-out;
 }
 
-.button{
-    color: white;
-    cursor: pointer;
-    background-color: var(--surface);
-    outline: none;
-    padding: 5px;
-    font-size: var(--fs-l);
-    border: 2px solid var(--border);
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
 }
-.email{
-    font-size: var(--fs-l);
+
+.status {
+  padding: 10px 10px 12px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.role {
+  font-size: var(--fs-s);
+  color: var(--text-muted);
+}
+
+.role strong {
+  color: var(--text);
+}
+
+.email {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+.secondaryButton {
+  min-height: var(--touch);
+  padding: 0 10px;
+  border-radius: var(--radius-s);
+  border: none;
+  background-color: transparent;
+  color: var(--text);
+  font-size: var(--fs-s);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.secondaryButton:hover {
+  background-color: var(--surface-2);
+}
+
+.primaryLink {
+  min-height: var(--touch);
+  padding: 0 12px;
+  margin-top: 2px;
+  border-radius: var(--radius-s);
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.primaryLink:hover {
+  background-color: var(--accent-hover);
 }

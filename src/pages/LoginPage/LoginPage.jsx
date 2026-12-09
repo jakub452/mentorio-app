@@ -1,32 +1,66 @@
-import { useNavigate } from 'react-router'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router'
 import styles from './LoginPage.module.css'
-import { useRef } from 'react';
 
 const LoginPage = ({ setLogged, setEmail }) => {
+  const navigate = useNavigate()
+  const [inputEmail, setInputEmail] = useState(() => localStorage.getItem('email') || '')
 
-    const navigate = useNavigate();
-    const ref = useRef()
+  const handleLogin = (role) => {
+    localStorage.setItem('logged', role)
+    localStorage.setItem('email', inputEmail.trim())
+    setLogged(role)
+    setEmail(inputEmail.trim())
+    navigate(role === 'teacher' ? '/zgloszenia' : '/korepetytorzy')
+  }
 
+  return (
+    <div className={styles.wrapper}>
+      <div className={styles.card}>
+        <h1 className={styles.title}>Zaloguj się lub wybierz rolę</h1>
+        <p className={styles.subtitle}>
+          Podaj adres e-mail, aby automatycznie uzupełniać go w formularzu spotkania, i wybierz tryb pracy.
+        </p>
 
-    const handleLogin = (login) => {
-
-        localStorage.setItem('logged', login)
-        localStorage.setItem('email', ref.current.value)
-        setLogged(login)
-        setEmail(ref.current.value)
-        navigate(`/home/${login}`)
-    }
-    return (
-        <div className={styles.loginPage}>
-            <p className={styles.title}>Zaloguj się</p>
-            <p className={styles.subTitle}>podaj adres email:</p>
-            <input type="text" name="email" id="email" placeholder='E-mail' className={styles.textInput} autoComplete='off' ref={ref} />
-            <div className={styles.buttons}>
-                <button onClick={() => { handleLogin('user') }} className={styles.inputButton}>Kontynuuj jako Uczeń</button>
-                <button onClick={() => { handleLogin('teacher') }} className={styles.inputButton}>Kontynuuj jako Nauczyciel</button>
-            </div>
+        <div className={styles.field}>
+          <label htmlFor="login-email" className={styles.label}>
+            Adres e-mail
+          </label>
+          <input
+            type="email"
+            name="email"
+            id="login-email"
+            placeholder="np. anna.nowak@student.edu.pl"
+            className={styles.textInput}
+            autoComplete="email"
+            value={inputEmail}
+            onChange={(e) => setInputEmail(e.target.value)}
+          />
         </div>
-    )
+
+        <div className={styles.buttons}>
+          <button
+            type="button"
+            onClick={() => handleLogin('user')}
+            className={styles.primaryButton}
+          >
+            Kontynuuj jako Uczeń
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLogin('teacher')}
+            className={styles.secondaryButton}
+          >
+            Kontynuuj jako Nauczyciel
+          </button>
+        </div>
+
+        <Link to="/" className={styles.backLink}>
+          Wróć na ekran startowy
+        </Link>
+      </div>
+    </div>
+  )
 }
 
 export default LoginPage
