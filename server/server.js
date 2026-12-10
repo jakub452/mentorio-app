@@ -1,4 +1,5 @@
 import e from "express";
+import { pool } from "./db.js";
 const app = e();
 
 app.use(e.json());
@@ -7,4 +8,15 @@ app.get('/api/hello', (req, res) => {
     res.json("hello", { ok: true })
 })
 
-app.listen(3000);
+app.get('/api/health', async(req, res) => {
+    try {
+        const { rows } = await pool.query('SELECT now() AS czas_bazy');
+        res.json({ ok: true, ...rows[0] });
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).json({ ok: false, error: 'Brak połączenia z bazą' });
+    }
+})
+
+const port = process.env.PORT || 3000;
+app.listen(port, () => console.log(`Serwer działa na http://localhost:${port}`));
