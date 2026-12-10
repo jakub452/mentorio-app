@@ -8,6 +8,7 @@ import RequestFormPage from './pages/RequestFormPage/RequestFormPage'
 import TeacherPage from './pages/TeacherPage/TeacherPage'
 import LoginPage from './pages/LoginPage/LoginPage'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage'
+import { getTutors } from './api/tutorsApi'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -33,6 +34,14 @@ function App() {
   }, [theme])
 
   const auth = { logged, setLogged, email, setEmail, theme, setTheme }
+
+  const [data, setData] = useState()
+  useEffect(() => {
+    getTutors()
+      .then(setData)
+      .catch(err => console.log(err))
+      .finally(() => console.log(data))
+  }, [])
 
   return (
     <Layout auth={auth}>
