@@ -67,11 +67,33 @@
 }
 
 .nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
   flex-wrap: wrap;
   margin-right: auto;
+}
+
+.nav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  height: 2px;
+  width: var(--bar-w, 0);
+  transform: translateX(var(--bar-x, 0));
+  opacity: var(--bar-o, 0);
+  background-color: var(--accent);
+  border-radius: 2px;
+  pointer-events: none;
+  transition: transform 0.25s ease, width 0.25s ease, opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav::after {
+    transition: none;
+  }
 }
 
 .navLink {
@@ -84,12 +106,10 @@
   font-size: var(--fs-s);
   font-weight: 600;
   color: var(--text-muted);
-  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .navLink:hover {
   color: var(--text);
-  background-color: var(--surface-2);
 }
 
 .navLinkActive,

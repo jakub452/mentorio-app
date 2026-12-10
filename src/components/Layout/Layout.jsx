@@ -9,7 +9,7 @@ const Layout = ({ auth, children }) => {
       <main className={styles.main}>
         <div className={styles.container}>{children}</div>
       </main>
-      <Footer />
+      <Footer auth={auth}/>
     </div>
   )
 }
