@@ -22,3 +22,7 @@ dist-ssr
 *.sw?
 
 .claude
+node_modules/
+.env
+dist/
+.vite/
