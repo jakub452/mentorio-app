@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
-import { ArrowLeft, Check, Send } from 'lucide-react'
+import { ArrowLeft, Check, Send, X } from 'lucide-react'
 import { getTutorById, tutors } from '../../api/fakeApi'
 import TutorAvatar from '../../components/TutorAvatar/TutorAvatar'
 import Calendar from '../../components/Calendar/Calendar'
 import { formatDayLabel, formatTimeValue } from '../../components/Calendar/format'
 import styles from './RequestFormPage.module.css'
+import { handleError } from '../../utils/handleError'
 
 const RequestFormPage = ({ auth }) => {
   const { id } = useParams()
@@ -17,6 +18,9 @@ const RequestFormPage = ({ auth }) => {
 
   const initialDay = searchParams.get('day')
   const initialTime = Number(searchParams.get('time'))
+
+  const [error, setError] = useState('')
+  const emailRef = useRef(null)
 
   const [selectedDate, setSelectedDate] = useState(() =>
     initialDay && initialTime && initialTutor.active?.day?.[initialDay]?.time === initialTime
@@ -57,10 +61,21 @@ const RequestFormPage = ({ auth }) => {
     setDuration('60')
     setDescription('')
     setSubmittedData(null)
+    setError('')
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
+
+    if (!email.trim()) {
+      setError('Podaj adres e-mail')
+      setSubmittedData(null)
+      handleError(emailRef, 'Podaj adres e-mail')
+      return
+    }
+
+    setError('')
+
     const payload = {
       tutorId: tutor.id,
       tutorName: tutor.name,
@@ -107,7 +122,7 @@ const RequestFormPage = ({ auth }) => {
           </Link>
         </div>
 
-        <form className={styles.form} onSubmit={handleSubmit}>
+        <form className={styles.form} onSubmit={handleSubmit} noValidate>
           <div className={styles.rowTwoCols}>
             <div className={styles.field}>
               <label htmlFor="tutor-select" className={styles.label}>
@@ -133,6 +148,7 @@ const RequestFormPage = ({ auth }) => {
                 Twój e-mail kontaktowy *
               </label>
               <input
+                ref={emailRef}
                 id="contact-email"
                 name="email"
                 type="email"
@@ -140,7 +156,7 @@ const RequestFormPage = ({ auth }) => {
                 placeholder="np. jan.kowalski@student.edu.pl"
                 className={styles.control}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => { setEmail(e.target.value); setError('') }}
               />
             </div>
           </div>
@@ -245,8 +261,8 @@ const RequestFormPage = ({ auth }) => {
           </div>
         </form>
 
-        {submittedData && (
-          <div className={styles.confirmation} role="status">
+        {submittedData && !error && (
+          <div className={styles.confirmation} role="alert">
             <p className={styles.confirmationTitle}>
               <Check size={20} /> Przygotowano prośbę o spotkanie (podgląd K2)
             </p>
@@ -256,10 +272,18 @@ const RequestFormPage = ({ auth }) => {
               <strong>{submittedData.duration}</strong>
               {submittedData.selectedDate
                 ? ` · Termin: ${formatDayLabel(submittedData.selectedDate.day)} ${formatTimeValue(
-                    submittedData.selectedDate.time
-                  )}`
+                  submittedData.selectedDate.time
+                )}`
                 : ''}
             </p>
+          </div>
+        )}
+        {error && (
+          <div className={styles.errorBox} role="alert">
+            <p className={styles.errorBoxTitle}>
+              <X size={20} /> Nie udało się wysłać prośby
+            </p>
+            <p className={styles.errorBoxDetails}>{error}</p>
           </div>
         )}
       </div>

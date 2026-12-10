@@ -1,17 +1,20 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import styles from './LoginPage.module.css'
+import {handleError} from '../../utils/handleError'
 
 const LoginPage = ({ setLogged, setEmail }) => {
   const navigate = useNavigate()
   const [inputEmail, setInputEmail] = useState(() => localStorage.getItem('email') || '')
+  const inputRef = useRef(null)
   const [error, setError] = useState('')
   const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
   const handleLogin = (role) => {
     const value = inputEmail.trim()
-    if(value && !emailRegEx.test(value)){
-      setError('Wpisano niewłaściwy email');
+    if(emailRegEx.test(value) === false){
+      setError();
+      handleError(inputRef, 'Wpisano niewłaściwy email')
       return
     }
     setError('')
@@ -35,6 +38,7 @@ const LoginPage = ({ setLogged, setEmail }) => {
             Adres e-mail
           </label>
           <input
+            ref={inputRef}
             type="email"
             name="email"
             id="login-email"
@@ -42,6 +46,7 @@ const LoginPage = ({ setLogged, setEmail }) => {
             className={styles.textInput}
             autoComplete="off"
             value={inputEmail}
+            required
             onChange={(e) => setInputEmail(e.target.value)}
           />
         </div>

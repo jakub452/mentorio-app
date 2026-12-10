@@ -1,0 +1,78 @@
+.error {
+    animation: shake 0.4s;
+    position: relative;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+        border: 0.2px rgba(255, 0, 0, 0.63) solid;
+        background-color: rgba(255, 86, 86, 0.082);
+    }
+
+    20% {
+        transform: translateX(-5px);
+    }
+
+    40% {
+        transform: translateX(5px);
+    }
+
+    60% {
+        transform: translateX(-5px);
+    }
+
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+.tip {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--danger);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: var(--shadow-m);
+    animation: tipIn 2s ease-out;
+}
+
+.tip::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 14px;
+    border: 6px solid transparent;
+    border-bottom-color: var(--danger);
+}
+
+@keyframes tipIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    90% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}

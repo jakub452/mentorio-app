@@ -343,3 +343,28 @@
     justify-content: center;
   }
 }
+.errorBox {
+  padding: 18px 20px;
+  border-radius: var(--radius-m);
+  background-color: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: confirmIn 0.2s ease-out;
+}
+
+.errorBoxTitle {
+  font-size: var(--fs-m);
+  font-weight: 700;
+  color: var(--danger);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.errorBoxDetails {
+  font-size: var(--fs-s);
+  color: var(--text);
+}
