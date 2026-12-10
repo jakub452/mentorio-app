@@ -23,34 +23,34 @@
   --header-height: 72px;
   --grid-size: 24px;
 
-  --bg:            light-dark(#F5F6FB, #13112A);
-  --surface:       light-dark(#FFFFFF, #1C1938);
-  --surface-2:     light-dark(#EEF0F8, #262248);
-  --text:          light-dark(#1D1838, #F1EFFF);
-  --text-muted:    light-dark(#5A5775, #ADA9CF);
-  --border:        light-dark(#DFE2EE, #34305A);
-  --border-strong: light-dark(#8C88AE, #6E69A0);
-  --grid-line:     light-dark(rgba(108, 76, 241, 0.09), rgba(162, 140, 255, 0.08));
-  --margin-line:   light-dark(#E86A86, #C9567A);
+  --bg:            light-dark(#F9F9FB, #111113);
+  --surface:       light-dark(#FFFFFF, #18191B);
+  --surface-2:     light-dark(#F0F0F3, #212225);
+  --text:          light-dark(#1C2024, #EDEEF0);
+  --text-muted:    light-dark(#60646C, #B0B4BA);
+  --border:        light-dark(#D9D9E0, #363A3F);
+  --border-strong: light-dark(#8B8D98, #696E77);
+  --grid-line:     light-dark(rgba(0, 106, 220, 0.05), rgba(112, 184, 255, 0.05));
+  --margin-line:   light-dark(#F2A1A5, #8C333A);
 
-  --accent:        light-dark(#6C4CF1, #A28CFF);
-  --accent-hover:  light-dark(#5634E0, #B9A8FF);
-  --accent-soft:   light-dark(#EEEAFE, #2C2558);
-  --on-accent:     light-dark(#FFFFFF, #13112A);
+  --accent:        light-dark(#006ADC, #70B8FF);
+  --accent-hover:  light-dark(#0055B3, #C2E6FF);
+  --accent-soft:   light-dark(#E6F4FE, #0D2847);
+  --on-accent:     light-dark(#FFFFFF, #0D1520);
 
   --highlight:     #FFD23F;
-  --on-highlight:  #1D1838;
+  --on-highlight:  #1C2024;
   --marker:        light-dark(#FFD23F, rgba(255, 210, 63, 0.38));
 
-  --success:       light-dark(#0E7345, #4ADE9A);
-  --success-soft:  light-dark(#E4F6EC, #133829);
-  --warning:       light-dark(#8A5A00, #FFC35C);
-  --danger:        light-dark(#C8283A, #FF7A85);
-  --danger-soft:   light-dark(#FCEBEC, #3D1821);
+  --success:       light-dark(#18794E, #3DD68C);
+  --success-soft:  light-dark(#E6F6EB, #132D21);
+  --warning:       light-dark(#8A5A00, #FFCA16);
+  --danger:        light-dark(#CE2C31, #FF9592);
+  --danger-soft:   light-dark(#FEEBEC, #3B1219);
 
-  --shadow-s: 0 1px 2px light-dark(rgba(29, 24, 56, 0.06), rgba(0, 0, 0, 0.3));
-  --shadow-m: 0 1px 2px light-dark(rgba(29, 24, 56, 0.05), rgba(0, 0, 0, 0.3)),
-              0 14px 32px -18px light-dark(rgba(29, 24, 56, 0.28), rgba(0, 0, 0, 0.6));
+  --shadow-s: 0 1px 2px light-dark(rgba(28, 32, 36, 0.06), rgba(0, 0, 0, 0.3));
+  --shadow-m: 0 1px 2px light-dark(rgba(28, 32, 36, 0.05), rgba(0, 0, 0, 0.3)),
+              0 14px 32px -18px light-dark(rgba(28, 32, 36, 0.28), rgba(0, 0, 0, 0.6));
 
   --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
 }
