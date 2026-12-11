@@ -1,17 +1,23 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { ArrowLeft, Mail } from 'lucide-react'
-import { getTutorById } from '../../api/fakeApi'
 import TutorAvatar from '../../components/TutorAvatar/TutorAvatar'
 import Calendar from '../../components/Calendar/Calendar'
 import { formatDayLabel, formatTimeValue } from '../../components/Calendar/format'
 import styles from './TutorDetailsPage.module.css'
+import { getTutorById } from '../../api/tutorsApi'
+import { useEffect } from 'react'
 
 const TutorDetailsPage = () => {
   const { id } = useParams()
+  const [tutor, setTutor] = useState(null)
   const navigate = useNavigate()
-  const tutor = getTutorById(id)
   const [selectedDate, setSelectedDate] = useState(null)
+  
+  useEffect(() => {
+    getTutorById(id)
+      .then(tutor => setTutor(tutor))
+  }, [id])
 
   if (!tutor) {
     return (
@@ -50,7 +56,7 @@ const TutorDetailsPage = () => {
       <article className={styles.card}>
         <header className={styles.top}>
           <div className={styles.identity}>
-            <TutorAvatar imageUrl={tutor.imageUrl} name={tutor.name} size="lg" />
+            <TutorAvatar imageUrl={tutor.image} name={tutor.name} size="lg" />
             <div className={styles.identityText}>
               <div className={styles.badges}>
                 <span className={styles.badge}>{tutor.major} · {tutor.year} rok</span>
@@ -59,7 +65,7 @@ const TutorDetailsPage = () => {
                   <span className={styles.noPhotoBadge}>Profil bez zdjęcia</span>
                 )}
               </div>
-              <h1 className={styles.name}>{tutor.name}</h1>
+              <h1 className={styles.name}>{tutor?.name}</h1>
               <p className={styles.offerTitle}>{tutor.title}</p>
             </div>
           </div>

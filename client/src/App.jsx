@@ -40,7 +40,6 @@ function App() {
     getTutors()
       .then(setData)
       .catch(err => console.log(err))
-      .finally(() => console.log(data))
   }, [])
 
   return (
