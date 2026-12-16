@@ -70,7 +70,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 0;
   flex-wrap: wrap;
   margin-right: auto;
 }
@@ -80,14 +80,13 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  height: 2px;
+  height: 3px;
   width: var(--bar-w, 0);
   transform: translateX(var(--bar-x, 0));
   opacity: var(--bar-o, 0);
   background-color: var(--accent);
-  border-radius: 2px;
   pointer-events: none;
-  transition: transform 0.25s ease, width 0.25s ease, opacity 0.2s ease;
+  transition: transform 0.12s ease-out, width 0.12s ease-out, opacity 0.1s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -99,7 +98,7 @@
 .navLink {
   position: relative;
   min-height: var(--touch);
-  padding: 0 12px;
+  padding: 0 16px;
   border-radius: var(--radius-s);
   display: inline-flex;
   align-items: center;

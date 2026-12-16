@@ -1,30 +1,24 @@
 .page {
+  margin-top: -16px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 12px;
 }
 
 .header {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 4px 24px;
 }
 
 .title {
-  font-size: var(--fs-xxl);
+  font-size: var(--fs-xl);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.1;
   color: var(--text);
-}
-
-.subtitle {
-  margin-top: 8px;
-  max-width: 70ch;
-  font-size: var(--fs-s);
-  color: var(--text-muted);
 }
 
 .counter {
@@ -43,7 +37,7 @@
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-l);
-  padding: 12px 16px;
+  padding: 8px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -115,10 +109,41 @@
   background-color: var(--accent-soft);
 }
 
+.panels {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.listPanel {
+  min-width: 0;
+}
+
+.detailsPanel {
+  min-width: 0;
+  container-type: inline-size;
+}
+
 .list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+}
+
+.item {
+  border-bottom: 1px solid var(--border);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.itemActive {
+  background-color: var(--accent-soft);
+  border-bottom-color: transparent;
 }
 
 .emptyState {
@@ -143,7 +168,61 @@
   border: 1px solid var(--accent);
 }
 
+@media (min-width: 1001px) {
+  .page {
+    height: calc(100vh - var(--header-height) - 32px);
+    min-height: 480px;
+  }
+
+  .panels {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .listPanel,
+  .detailsPanel {
+    min-height: 0;
+  }
+
+  .list {
+    height: 100%;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 1000px) {
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .listOnly .detailsPanel,
+  .withDetails .header,
+  .withDetails .filtersBar,
+  .withDetails .listPanel {
+    display: none;
+  }
+
+  .listOnly .list::after {
+    opacity: 0;
+  }
+
+  .listOnly .list:hover::after,
+  .listOnly .list:focus-within::after {
+    opacity: var(--bar-o, 0);
+  }
+
+  .listOnly .itemActive {
+    background-color: transparent;
+    border-bottom-color: var(--border);
+  }
+}
+
 @media (max-width: 640px) {
+  .page {
+    margin-top: 0;
+  }
+
   .filterGroup {
     width: 100%;
   }

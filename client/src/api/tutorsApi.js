@@ -1,3 +1,4 @@
+import { resolveAvatar } from './fakeApi'
 import { DAYS } from '../components/Calendar/format'
 
 const WEEK = ['nd', 'pon', 'wt', 'sr', 'cz', 'pia', 'so']
@@ -34,7 +35,7 @@ export const getTutorById = async (id) => {
   const res = await fetch(`/api/tutor/${id}`)
   if (!res.ok) throw new Error('Nie znaleziono korepetytora')
   const data = await res.json()
-  return data
+  return { ...data, price: Number(data.price), imageUrl: resolveAvatar(data.image) }
 }
 export const getSlotsByTutorId = async (id) => {
   const res = await fetch(`/api/slots/${id}`)

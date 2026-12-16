@@ -1,5 +1,4 @@
 .item {
-  position: relative;
   border-bottom: 1px solid var(--border);
 }
 
@@ -7,23 +6,9 @@
   border-bottom: none;
 }
 
-.item::before {
-  content: '';
-  position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: 0;
-  width: 4px;
-  border-radius: 0 var(--radius-s) var(--radius-s) 0;
-  background-color: transparent;
-}
-
 .active {
-  background-color: var(--surface-2);
-}
-
-.active::before {
-  background-color: var(--highlight);
+  background-color: var(--accent-soft);
+  border-bottom-color: transparent;
 }
 
 .button {
@@ -39,10 +24,6 @@
   cursor: pointer;
   text-align: left;
   border-radius: 0;
-}
-
-.button:hover {
-  background-color: var(--surface-2);
 }
 
 .button:focus-visible {

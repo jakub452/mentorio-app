@@ -5,7 +5,7 @@ const avatarModules = import.meta.glob('../assets/avatars/*.svg', {
   import: 'default',
 })
 
-const resolveAvatar = (fileName) => {
+export const resolveAvatar = (fileName) => {
   if (!fileName) return null
   const entry = Object.entries(avatarModules).find(([path]) => path.endsWith(`/${fileName}`))
   return entry ? entry[1] : null

@@ -3,7 +3,6 @@ import { Navigate, Route, Routes, useLocation } from 'react-router'
 import Layout from './components/Layout/Layout'
 import StartPage from './pages/StartPage/StartPage'
 import UserPage from './pages/UserPage/UserPage'
-import TutorDetailsPage from './pages/TutorDetailsPage/TutorDetailsPage'
 import RequestFormPage from './pages/RequestFormPage/RequestFormPage'
 import TeacherPage from './pages/TeacherPage/TeacherPage'
 import LoginPage from './pages/LoginPage/LoginPage'
@@ -47,8 +46,7 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<StartPage />} />
-        <Route path="/korepetytorzy" element={<UserPage />} />
-        <Route path="/korepetytorzy/:id" element={<TutorDetailsPage />} />
+        <Route path="/korepetytorzy/:id?" element={<UserPage />} />
         <Route path="/formularz" element={<RequestFormPage auth={auth} />} />
         <Route path="/formularz/:id" element={<RequestFormPage auth={auth} />} />
         <Route path="/zgloszenia" element={<TeacherPage />} />

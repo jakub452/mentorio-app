@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { getRequestById, requests } from '../../api/fakeRequests'
 import TeacherPanelList from './TeacherPanelList/TeacherPanelList'
 import TeacherDetailsPanel from './TeacherDetailsPanel/TeacherDetailsPanel'
+import { barHandlers, useSlidingBar } from '../../utils/useSlidingBar'
+import bar from '../../utils/slidingBar.module.css'
 import styles from './TeacherPage.module.css'
 
 const TeacherPage = () => {
@@ -21,6 +23,7 @@ const TeacherPage = () => {
   }, [decisions])
 
   const activeRequest = id ? getRequestById(id) : requests[0]
+  const listRef = useSlidingBar(activeRequest?.id)
 
   const handleDecision = (requestId, status) => {
     setDecisions((prev) => ({ ...prev, [requestId]: status }))
@@ -53,7 +56,12 @@ const TeacherPage = () => {
       </header>
 
       <div className={styles.wrapper}>
-        <section className={styles.listPanel} aria-label="Lista zgłoszeń">
+        <section
+          ref={listRef}
+          className={`${styles.listPanel} ${bar.bar}`}
+          aria-label="Lista zgłoszeń"
+          {...barHandlers}
+        >
           {requests.map((r) => (
             <TeacherPanelList
               key={r.id}

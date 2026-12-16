@@ -29,20 +29,25 @@
 }
 
 .card {
-  overflow: hidden;
+  overflow: clip;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-l);
   box-shadow: var(--shadow-m);
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll {
   padding: 0 var(--pad-card) var(--pad-card);
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 20px;
 }
 
 .top {
   margin: 0 calc(-1 * var(--pad-card));
-  padding: 32px var(--pad-card) 28px;
+  padding: 20px var(--pad-card);
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -200,6 +205,23 @@
   border-top: 1px dashed var(--border);
 }
 
+.card .actions {
+  align-items: center;
+  justify-content: flex-end;
+  padding: 14px var(--pad-card);
+  border-top: 1px solid var(--border);
+}
+
+.selectedSlot {
+  margin-right: auto;
+  font-size: var(--fs-s);
+  color: var(--text-muted);
+}
+
+.selectedSlot strong {
+  color: var(--text);
+}
+
 .primaryButton {
   min-height: var(--control-h);
   padding: 0 24px;
@@ -270,10 +292,18 @@
   color: var(--text-muted);
 }
 
-@media (max-width: 760px) {
-  .card {
+@container (max-width: 660px) {
+  .scroll {
     padding: 0 20px 24px;
     gap: 28px;
+  }
+
+  .card .actions {
+    padding: 14px 20px;
+  }
+
+  .selectedSlot {
+    width: 100%;
   }
 
   .top {
@@ -299,5 +329,23 @@
   .secondaryButton {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (min-width: 1001px) {
+  .breadcrumbs,
+  .backLink {
+    display: none;
+  }
+
+  .page,
+  .card {
+    height: 100%;
+  }
+
+  .scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
   }
 }

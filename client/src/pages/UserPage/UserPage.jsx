@@ -1,9 +1,14 @@
-import { useSearchParams } from 'react-router'
+import { useEffect } from 'react'
+import { useParams, useSearchParams } from 'react-router'
 import { tutors } from '../../api/fakeApi'
+import TutorDetailsPage from '../TutorDetailsPage/TutorDetailsPage'
 import UserPanelList from './UserPanelList/UserPanelList'
+import { barHandlers, useSlidingBar } from '../../utils/useSlidingBar'
+import bar from '../../utils/slidingBar.module.css'
 import styles from './UserPage.module.css'
 
 const UserPage = () => {
+  const { id } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const selectedSubject = searchParams.get('przedmiot') || 'Wszystkie'
@@ -42,17 +47,24 @@ const UserPage = () => {
     return true
   })
 
+  const activeId = id ?? filteredList[0]?.id
+  const listRef = useSlidingBar(`${activeId}:${filteredList.map((tutor) => tutor.id).join()}`)
+
+  useEffect(() => {
+    const list = listRef.current
+    const item = list?.querySelector('[aria-current="true"]')?.parentElement
+    if (!item) return
+    const isAbove = item.offsetTop < list.scrollTop
+    const isBelow = item.offsetTop + item.offsetHeight > list.scrollTop + list.clientHeight
+    if (isAbove || isBelow) list.scrollTop = item.offsetTop
+  }, [activeId, listRef])
+
   const hasFilters = selectedSubject !== 'Wszystkie' || onlyFree || query.trim() !== ''
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${id ? styles.withDetails : styles.listOnly}`}>
       <div className={styles.header}>
-        <div>
-          <h1 className={styles.title}>Lista korepetytorów</h1>
-          <p className={styles.subtitle}>
-            Wszystkie oferty wczytane z pliku danych (<code>tutors.json</code>). Kliknij wybraną osobę, aby otworzyć jej ekran szczegółów.
-          </p>
-        </div>
+        <h1 className={styles.title}>Lista korepetytorów</h1>
         <p className={styles.counter}>
           Wyświetlono <strong>{filteredList.length}</strong> z {tutors.length}
         </p>
@@ -113,26 +125,39 @@ const UserPage = () => {
         )}
       </section>
 
-      {filteredList.length === 0 ? (
-        <div className={styles.emptyState}>
-          <p>Brak korepetytorów spełniających wybrane kryteria.</p>
-          <button
-            type="button"
-            className={styles.resetButton}
-            onClick={() => setSearchParams({})}
-          >
-            Pokaż wszystkich ({tutors.length})
-          </button>
-        </div>
-      ) : (
-        <ul className={styles.list}>
-          {filteredList.map((tutor) => (
-            <li key={tutor.id}>
-              <UserPanelList tutor={tutor} />
-            </li>
-          ))}
-        </ul>
-      )}
+      <div className={styles.panels}>
+        <section className={styles.listPanel} aria-label="Lista korepetytorów">
+          {filteredList.length === 0 ? (
+            <div className={styles.emptyState}>
+              <p>Brak korepetytorów spełniających wybrane kryteria.</p>
+              <button
+                type="button"
+                className={styles.resetButton}
+                onClick={() => setSearchParams({})}
+              >
+                Pokaż wszystkich ({tutors.length})
+              </button>
+            </div>
+          ) : (
+            <ul ref={listRef} className={`${styles.list} ${bar.bar}`} {...barHandlers}>
+              {filteredList.map((tutor) => {
+                const isActive = String(tutor.id) === String(activeId)
+                return (
+                  <li key={tutor.id} className={`${styles.item} ${isActive ? styles.itemActive : ''}`}>
+                    <UserPanelList tutor={tutor} isActive={isActive} />
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </section>
+
+        {activeId && (
+          <section className={styles.detailsPanel} aria-label="Szczegóły korepetytora">
+            <TutorDetailsPage id={activeId} />
+          </section>
+        )}
+      </div>
     </div>
   )
 }

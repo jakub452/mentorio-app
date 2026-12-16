@@ -5,7 +5,12 @@ import logo from '../../../assets/logo/mentorio-znak.svg'
 const TeacherPanelList = ({ request, status, onSelect, isActive }) => {
   return (
     <div className={`${styles.item} ${isActive ? styles.active : ''}`}>
-      <button type="button" className={styles.button} onClick={onSelect}>
+      <button
+        type="button"
+        className={styles.button}
+        aria-current={isActive ? 'true' : undefined}
+        onClick={onSelect}
+      >
         <div className={styles.left}>
           <img className={styles.icon} src={logo} alt="Ikona zgłoszenia" />
           <div className={styles.info}>

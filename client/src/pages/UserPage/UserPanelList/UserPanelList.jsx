@@ -1,15 +1,20 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { ChevronRight } from 'lucide-react'
 import TutorAvatar from '../../../components/TutorAvatar/TutorAvatar'
 import styles from './UserPanelList.module.css'
 
-const UserPanelList = ({ tutor }) => {
+const UserPanelList = ({ tutor, isActive }) => {
+  const { search } = useLocation()
   const isFree = tutor.price === 0
 
   return (
-    <Link to={`/korepetytorzy/${tutor.id}`} className={styles.card}>
+    <Link
+      to={`/korepetytorzy/${tutor.id}${search}`}
+      className={styles.card}
+      aria-current={isActive ? 'true' : undefined}
+    >
       <div className={styles.left}>
-        <TutorAvatar imageUrl={tutor.imageUrl} name={tutor.name} size="md" />
+        <TutorAvatar imageUrl={tutor.imageUrl} name={tutor.name} size="sm" />
         <div className={styles.info}>
           <div className={styles.metaRow}>
             <h2 className={styles.name}>{tutor.name}</h2>
@@ -29,7 +34,7 @@ const UserPanelList = ({ tutor }) => {
           <span className={styles.price}>{`${tutor.price} zł/h`}</span>
           {isFree && <span className={styles.freeBadge}>Bezpłatnie</span>}
         </div>
-        <ChevronRight size={24} className={styles.chevron} />
+        <ChevronRight size={20} className={styles.chevron} />
       </div>
     </Link>
   )
