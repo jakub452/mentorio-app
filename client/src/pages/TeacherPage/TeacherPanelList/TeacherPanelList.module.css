@@ -14,7 +14,7 @@
   bottom: 10px;
   left: 0;
   width: 4px;
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
   background-color: transparent;
 }
 

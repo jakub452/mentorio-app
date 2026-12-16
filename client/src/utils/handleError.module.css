@@ -36,7 +36,7 @@
     z-index: 10;
     margin: 0;
     padding: 6px 10px;
-    border-radius: 6px;
+    border-radius: var(--radius-m);
     background: var(--danger);
     color: #fff;
     font-size: 0.8125rem;

@@ -1,16 +1,12 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { BookOpen, Calendar, ChevronRight, Search, Users } from 'lucide-react'
+import { BookOpen, Calendar, ChevronRight, List, Search, Users } from 'lucide-react'
 import { tutors } from '../../api/fakeApi'
 import heroImg from '../../assets/hero-students.jpg'
 import styles from './StartPage.module.css'
 import { plural } from '../../utils/plural'
 
-
-const subjects = [...new Set(tutors.map((t) => t.major))]
-  .sort((a, b) => a.localeCompare(b, 'pl'))
-  .map((name) => ({ name, count: tutors.filter((t) => t.major === name).length }))
-
+const subjectCount = new Set(tutors.map((t) => t.major)).size
 const freeCount = tutors.filter((t) => t.price === 0).length
 
 const StartPage = () => {
@@ -31,8 +27,7 @@ const StartPage = () => {
             Znajdź korepetytora i umów zajęcia przed kolokwium
           </h1>
           <p className={styles.subtitle}>
-            Studenci starszych lat pomogą Ci z matematyką, programowaniem, fizyką i chemią.
-            Sprawdź wolne terminy i stawki, a potem wyślij prośbę o spotkanie.
+            Sprawdź wolne terminy studentów starszych lat i umów zajęcia w kilka minut.
           </p>
 
           <form role="search" className={styles.search} onSubmit={handleSearch}>
@@ -45,30 +40,22 @@ const StartPage = () => {
                 id="hero-search"
                 name="szukaj"
                 className={styles.searchInput}
-                placeholder="np. całki, Java, kinetyka reakcji"
+                placeholder="Przedmiot lub temat, np. analiza matematyczna"
                 autoComplete="off"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
               <button type="submit" className={styles.searchButton}>
                 <Search size={20} aria-hidden="true" />
-                Szukaj korepetytora
+                Szukaj
               </button>
             </div>
           </form>
 
-          <nav className={styles.quick} aria-label="Szybki wybór przedmiotu">
-            <span className={styles.quickLabel}>Popularne:</span>
-            {subjects.map(({ name, count }) => (
-              <Link
-                key={name}
-                to={`/korepetytorzy?przedmiot=${encodeURIComponent(name)}`}
-                className={styles.quickLink}
-              >
-                {name} ({count})
-              </Link>
-            ))}
-          </nav>
+          <Link to="/korepetytorzy" className={styles.listLink}>
+            <List size={18} aria-hidden="true" />
+            Pełna lista korepetytorów
+          </Link>
         </div>
 
         <div className={styles.heroImage} style={{ '--hero-img': `url(${heroImg})` }}>
@@ -88,7 +75,7 @@ const StartPage = () => {
             <span className={styles.cardIcon}><BookOpen size={24} aria-hidden="true" /></span>
             <h3 className={styles.cardTitle}>Lista wszystkich korepetytorów</h3>
             <p className={styles.cardDesc}>
-              Przeglądaj {tutors.length} ofert z {subjects.length} przedmiotów i filtruj po kierunku.
+              Przeglądaj {tutors.length} ofert z {subjectCount} przedmiotów i filtruj po kierunku.
             </p>
             <span className={styles.cardLink}>
               Przejdź do listy <ChevronRight size={18} aria-hidden="true" />

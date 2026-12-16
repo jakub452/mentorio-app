@@ -1,0 +1,25 @@
+{
+  "name": "mentorio-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "db": "docker compose -f server/docker-compose.yml up -d --wait",
+    "db:stop": "docker compose -f server/docker-compose.yml stop",
+    "dev": "npm run db && concurrently -n api,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jakub452/mentorio-app.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jakub452/mentorio-app/issues"
+  },
+  "homepage": "https://github.com/jakub452/mentorio-app#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -16,9 +16,9 @@
   --control-h: 48px;
   --pad-card: 28px;
 
-  --radius-s: 6px;
-  --radius-m: 10px;
-  --radius-l: 18px;
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
   --container: 1180px;
   --header-height: 72px;
   --grid-size: 24px;
@@ -130,7 +130,7 @@ code {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
   font-size: 0.9em;
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   background-color: var(--surface-2);
 }
 

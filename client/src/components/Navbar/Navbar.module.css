@@ -79,7 +79,7 @@
   content: '';
   position: absolute;
   left: 0;
-  bottom: 2px;
+  bottom: 0;
   height: 2px;
   width: var(--bar-w, 0);
   transform: translateX(var(--bar-x, 0));
@@ -116,6 +116,7 @@
 .navLinkActive:hover {
   color: var(--accent);
   background-color: var(--accent-soft);
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
 }
 
 .user {
