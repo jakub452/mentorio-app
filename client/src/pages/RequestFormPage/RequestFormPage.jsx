@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { ArrowLeft, Check, Send, X } from 'lucide-react'
 import { getTutorById, tutors } from '../../api/fakeApi'
 import TutorAvatar from '../../components/TutorAvatar/TutorAvatar'
@@ -12,6 +12,8 @@ const RequestFormPage = ({ auth }) => {
   const { id } = useParams()
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
+  const location = useLocation()
+  const draft = location.state?.draft
 
   const initialTutor = (id ? getTutorById(id) : null) || tutors[0]
   const [selectedTutorId, setSelectedTutorId] = useState(String(initialTutor.id))
@@ -23,14 +25,12 @@ const RequestFormPage = ({ auth }) => {
   const emailRef = useRef(null)
 
   const [selectedDate, setSelectedDate] = useState(() =>
-    initialDay && initialTime && initialTutor.active?.day?.[initialDay]?.time === initialTime
-      ? { day: initialDay, time: initialTime }
-      : null
+    initialDay && initialTime ? { day: initialDay, time: initialTime } : null
   )
   const [email, setEmail] = useState(auth?.email || '')
-  const [mode, setMode] = useState('online')
-  const [duration, setDuration] = useState('60')
-  const [description, setDescription] = useState('')
+  const [mode, setMode] = useState(draft?.mode || 'online')
+  const [duration, setDuration] = useState(draft?.duration || '60')
+  const [description, setDescription] = useState(draft?.description || '')
   const [submittedData, setSubmittedData] = useState(null)
 
   useEffect(() => {
@@ -66,6 +66,17 @@ const RequestFormPage = ({ auth }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault()
+
+    if (!auth.logged) {
+      const params = selectedDate ? `?day=${selectedDate.day}&time=${selectedDate.time}` : ''
+      navigate('/logowanie', {
+        state: {
+          from: `/formularz/${tutor.id}${params}`,
+          draft: { mode, duration, description },
+        },
+      })
+      return
+    }
 
     if (!email.trim()) {
       setError('Podaj adres e-mail')
@@ -171,7 +182,8 @@ const RequestFormPage = ({ auth }) => {
               </span>
             </div>
             <Calendar
-              active={tutor.active}
+              key={tutor.id}
+              id={tutor.id}
               selectedDate={selectedDate}
               setSelectedDate={setSelectedDate}
             />

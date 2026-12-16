@@ -92,7 +92,8 @@ const TutorDetailsPage = () => {
             </p>
           </div>
           <Calendar
-            active={tutor.active}
+            key={tutor.id}
+            id={tutor.id}
             selectedDate={selectedDate}
             setSelectedDate={setSelectedDate}
           />

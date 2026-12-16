@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import styles from './LoginPage.module.css'
 import {handleError} from '../../utils/handleError'
 
 const LoginPage = ({ setLogged, setEmail }) => {
   const navigate = useNavigate()
+  const location = useLocation()
   const [inputEmail, setInputEmail] = useState(() => localStorage.getItem('email') || '')
   const inputRef = useRef(null)
   const [error, setError] = useState('')
@@ -22,7 +23,14 @@ const LoginPage = ({ setLogged, setEmail }) => {
     localStorage.setItem('email', value)
     setLogged(role)
     setEmail(value)
-    navigate(role === 'teacher' ? '/zgloszenia' : '/korepetytorzy')
+    if (role === 'teacher') {
+      navigate('/zgloszenia', { replace: true })
+      return
+    }
+    navigate(location.state?.from || '/korepetytorzy', {
+      replace: true,
+      state: { draft: location.state?.draft },
+    })
   }
 
   return (

@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import styles from './Footer.module.css'
 
 const Footer = ({ auth }) => {
-  const { logged, setLogged, email, setEmail } = auth
+  const { setLogged, setEmail } = auth
   return (
     <footer className={styles.footer}>
       <div className={styles.wrapper}>
@@ -18,13 +18,11 @@ const Footer = ({ auth }) => {
           <Link to="/korepetytorzy" className={styles.link}>Korepetytorzy</Link>
           <Link to="/formularz" className={styles.link}>Umów spotkanie</Link>
           {auth.logged === 'teacher' && <Link to="/zgloszenia" className={styles.link}>Panel nauczyciela</Link>}
-          {!auth.logged ? <Link to="/logowanie" className={styles.link}>Logowanie</Link> : <Link className={styles.link} to="/logowanie" onClick={() => {
+          {!auth.logged ? <Link to="/logowanie" className={styles.link}>Logowanie</Link> : <Link className={styles.link} to="/" onClick={() => {
             localStorage.removeItem('logged')
             localStorage.removeItem('email')
             setLogged(null)
             setEmail(null)
-            setIsVisible(false)
-            navigate('/')
           }}>Wyloguj</Link>}
         </nav>
 
