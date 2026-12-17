@@ -13,7 +13,7 @@
   max-width: var(--container);
   min-height: var(--header-height);
   margin: 0 auto;
-  padding: 10px 24px;
+  padding: 6px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -29,7 +29,7 @@
 }
 
 .logo {
-  height: 34px;
+  height: 28px;
   width: auto;
 }
 
@@ -80,7 +80,7 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  height: 3px;
+  height: 2px;
   width: var(--bar-w, 0);
   transform: translateX(var(--bar-x, 0));
   opacity: var(--bar-o, 0);
@@ -180,7 +180,7 @@
 
 @media (max-width: 760px) {
   .wrapper {
-    padding: 10px 16px;
+    padding: 6px 16px;
   }
 
   .nav {

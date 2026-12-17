@@ -1,51 +1,48 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 32px;
 }
 
 .hero {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 40px 56px;
-  padding: 32px 0 56px;
-  border-bottom: 1px solid var(--border);
+  gap: 40px 64px;
+  padding: 40px 0 24px;
 }
 
 .heroText {
-  flex: 1 1 560px;
+  flex: 1 1 520px;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 28px;
+  gap: 20px;
 }
 
 .title {
-  max-width: 16ch;
-  font-size: clamp(40px, 5vw, 60px);
+  font-size: clamp(40px, 5.2vw, 64px);
   font-weight: 800;
-  line-height: 1.03;
+  line-height: 1.04;
   letter-spacing: -0.035em;
   color: var(--text);
-  text-wrap: balance;
 }
 
 .subtitle {
-  max-width: 40ch;
-  font-size: 22px;
+  max-width: 44ch;
+  font-size: 20px;
   line-height: 1.5;
   color: var(--text-muted);
 }
 
-.search {
+.searchForm {
   width: 100%;
-  max-width: 720px;
-  margin-top: 8px;
+  max-width: 600px;
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .searchLabel {
@@ -54,44 +51,54 @@
   color: var(--text);
 }
 
-.searchRow {
+.search {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
+  padding: 6px 6px 6px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-l);
+  background-color: var(--surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.searchIcon {
+  flex: none;
+  color: var(--text-muted);
 }
 
 .searchInput {
-  flex: 1 1 320px;
+  flex: 1;
   min-width: 0;
-  min-height: 64px;
-  padding: 0 20px;
-  border-radius: var(--radius-m);
-  border: 1px solid var(--border-strong);
-  background-color: var(--surface);
+  min-height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
   color: var(--text);
   font: inherit;
   font-size: 17px;
   text-overflow: ellipsis;
-  transition: border-color 0.15s ease;
 }
 
 .searchInput::placeholder {
   color: var(--text-muted);
 }
 
-.searchInput:hover {
-  border-color: var(--text);
-}
-
+.searchInput:focus,
 .searchInput:focus-visible {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: var(--focus);
+  box-shadow: none;
 }
 
 .searchButton {
-  min-height: 64px;
-  padding: 0 32px;
+  flex: none;
+  min-height: 48px;
+  padding: 0 24px;
   border: none;
   border-radius: var(--radius-m);
   background-color: var(--accent);
@@ -99,20 +106,12 @@
   font: inherit;
   font-size: 17px;
   font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  transition: background-color 0.15s ease;
 }
 
 .searchButton:hover {
   background-color: var(--accent-hover);
-}
-
-.searchButton:active {
-  transform: translateY(1px);
 }
 
 .searchButton:focus-visible {
@@ -121,28 +120,20 @@
 }
 
 .listLink {
-  min-height: 48px;
-  margin-top: -12px;
-  padding: 0 18px;
-  border-radius: var(--radius-m);
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
+  margin-top: -6px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  transition: border-color 0.15s ease;
+  gap: 8px;
+  border-radius: var(--radius-s);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .listLink:hover {
-  border-color: var(--text);
-}
-
-.listLink:focus-visible {
-  outline: none;
-  box-shadow: var(--focus);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .heroImage {
@@ -170,93 +161,121 @@
   inset: 0;
   border-radius: inherit;
   background: var(--hero-img) center 40% / cover;
-  filter: blur(64px) saturate(1.8);
-  opacity: 0.75;
-  transform: translateY(10px) scale(1.15);
+  filter: blur(72px) saturate(1.5);
+  opacity: 0.5;
+  transform: translateY(12px) scale(1.06);
 }
 
-.section {
+.meetings {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 
-.sectionTitle {
-  font-size: var(--fs-xl);
-  font-weight: 700;
-  color: var(--text);
-}
-
-.cardsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 16px;
-}
-
-.card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-l);
-  padding: 24px;
+.meetingsHeader {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  color: var(--text);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.card:hover {
-  border-color: var(--accent);
-  box-shadow: var(--shadow-m);
-}
-
-.card:focus-visible {
-  outline: none;
-  box-shadow: var(--focus);
-}
-
-.cardIcon {
-  width: 44px;
-  height: 44px;
-  margin-bottom: 8px;
-  border-radius: var(--radius-m);
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 12px 24px;
 }
 
-.cardTitle {
-  font-size: var(--fs-l);
+.meetingsTitle {
+  font-size: 26px;
   font-weight: 700;
-  line-height: 1.25;
-  color: inherit;
+  color: var(--text);
 }
 
-.cardDesc {
-  flex: 1;
-  font-size: var(--fs-s);
+.meetingList {
+  border-top: 1px solid var(--border);
+}
+
+.meetingItem {
+  border-bottom: 1px solid var(--border);
+}
+
+.meetingRow {
+  min-height: 64px;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  border-radius: var(--radius-s);
+  color: var(--text);
+  transition: background-color 0.15s ease;
+}
+
+.meetingRow:hover {
+  background-color: var(--surface-2);
+}
+
+.meetingDate {
+  flex: 0 0 170px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.meetingWho {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.meetingName {
+  font-weight: 600;
+}
+
+.meetingSubject {
   color: var(--text-muted);
 }
 
-.cardLink {
-  margin-top: 8px;
-  font-size: var(--fs-s);
-  font-weight: 700;
-  color: var(--accent);
+.meetingStatus {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.statusPending {
+  color: var(--text-muted);
+}
+
+.statusAccepted {
+  color: var(--success);
+}
+
+.meetingsEmpty {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 4px;
+  color: var(--text-muted);
+}
+
+.emptyLink {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emptyLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 640px) {
-  .page {
-    gap: 40px;
-  }
-
   .hero {
-    padding: 16px 0 40px;
+    padding: 16px 0 24px;
   }
 
   .heroImage {
@@ -264,11 +283,12 @@
     aspect-ratio: 4 / 3;
   }
 
-  .heroImage::before {
-    transform: translateY(10px);
+  .meetingDate {
+    flex: 1 1 auto;
   }
 
-  .searchButton {
-    width: 100%;
+  .meetingWho {
+    order: 1;
+    flex-basis: 100%;
   }
 }

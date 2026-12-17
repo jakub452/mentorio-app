@@ -1,4 +1,5 @@
 import rawTutors from '../data/tutors.json'
+import rawMeetings from '../data/meetings.json'
 
 const avatarModules = import.meta.glob('../assets/avatars/*.svg', {
   eager: true,
@@ -21,3 +22,4 @@ export const fakeApi = tutors
 export const getTutorById = (id) =>
   tutors.find((tutor) => String(tutor.id) === String(id)) ?? null
 
+export const getMyMeetings = () => rawMeetings

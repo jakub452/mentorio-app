@@ -24,11 +24,11 @@ const Navbar = ({ auth }) => {
     nav.style.setProperty('--bar-o', 1)
   }
 
-  const moveToActive = () => moveBar(navRef.current?.querySelector('[aria-current="page"]'))
+  const moveToActive = () => moveBar(null)
 
   const onEnter = (e) => {
     const link = e.target.closest('a')
-    if (link) moveBar(link)
+    if (link) moveBar(link.getAttribute('aria-current') === 'page' ? null : link)
   }
 
   useLayoutEffect(() => {
