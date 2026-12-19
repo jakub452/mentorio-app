@@ -153,6 +153,10 @@
   object-fit: cover;
   object-position: center 40%;
   border-radius: inherit;
+  mask-image:
+    linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent),
+    linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  mask-composite: intersect;
 }
 
 .heroImage::before {
@@ -166,111 +170,52 @@
   transform: translateY(12px) scale(1.06);
 }
 
-.meetings {
+.how {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 24px;
 }
 
-.meetingsHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-}
-
-.meetingsTitle {
-  font-size: 26px;
+.howTitle {
+  font-size: var(--fs-xl);
   font-weight: 700;
-  color: var(--text);
 }
 
-.meetingList {
-  border-top: 1px solid var(--border);
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px 40px;
 }
 
-.meetingItem {
-  border-bottom: 1px solid var(--border);
-}
-
-.meetingRow {
-  min-height: 64px;
-  padding: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 24px;
-  border-radius: var(--radius-s);
-  color: var(--text);
-  transition: background-color 0.15s ease;
-}
-
-.meetingRow:hover {
-  background-color: var(--surface-2);
-}
-
-.meetingDate {
-  flex: 0 0 170px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.meetingWho {
-  flex: 1 1 260px;
-  min-width: 0;
-}
-
-.meetingName {
-  font-weight: 600;
-}
-
-.meetingSubject {
-  color: var(--text-muted);
-}
-
-.meetingStatus {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.statusPending {
-  color: var(--text-muted);
-}
-
-.statusAccepted {
-  color: var(--success);
-}
-
-.meetingsEmpty {
-  padding: 20px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+.step {
+  padding-top: 20px;
+  border-top: 2px solid var(--border);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
-  color: var(--text-muted);
+  gap: 10px;
 }
 
-.emptyLink {
-  min-height: 44px;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius-s);
-  background: none;
+.stepNumber {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
   color: var(--accent);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+  font-variant-numeric: tabular-nums;
 }
 
-.emptyLink:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.stepTitle {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.stepText {
+  max-width: 34ch;
+  color: var(--text-muted);
 }
 
 @media (max-width: 640px) {
@@ -281,14 +226,5 @@
   .heroImage {
     flex: 1 1 100%;
     aspect-ratio: 4 / 3;
-  }
-
-  .meetingDate {
-    flex: 1 1 auto;
-  }
-
-  .meetingWho {
-    order: 1;
-    flex-basis: 100%;
   }
 }

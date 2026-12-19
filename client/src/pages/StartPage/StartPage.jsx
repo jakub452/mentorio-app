@@ -1,30 +1,12 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { CircleCheck, Clock, List, Search } from 'lucide-react'
-import { getMyMeetings } from '../../api/fakeApi'
+import { List, Search } from 'lucide-react'
 import heroImg from '../../assets/hero-students.jpg'
 import styles from './StartPage.module.css'
-
-const STATUS = {
-  pending: { label: 'Czeka na odpowiedź', Icon: Clock, className: styles.statusPending },
-  accepted: { label: 'Przyjęta', Icon: CircleCheck, className: styles.statusAccepted },
-}
-
-const formatMeetingDate = (iso) => {
-  const date = new Date(iso)
-  const day = date
-    .toLocaleDateString('pl-PL', { weekday: 'short', day: '2-digit', month: '2-digit' })
-    .replace('., ', ' ')
-  const time = date.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })
-  return `${day}, ${time}`
-}
-
-const focusSearch = () => document.getElementById('hero-search')?.focus()
 
 const StartPage = () => {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
-  const meetings = getMyMeetings()
 
   const handleSearch = (e) => {
     e.preventDefault()
@@ -79,48 +61,33 @@ const StartPage = () => {
         </div>
       </section>
 
-      <section className={styles.meetings} aria-labelledby="meetings-heading">
-        <div className={styles.meetingsHeader}>
-          <h2 id="meetings-heading" className={styles.meetingsTitle}>
-            Twoje spotkania
-          </h2>
-        </div>
-
-        {meetings.length > 0 ? (
-          <ul className={styles.meetingList}>
-            {meetings.map((meeting) => {
-              const status = STATUS[meeting.status] ?? STATUS.pending
-              const { Icon } = status
-              return (
-                <li key={meeting.id} className={styles.meetingItem}>
-                  <Link to={`/korepetytorzy/${meeting.tutorId}`} className={styles.meetingRow}>
-                    <time dateTime={meeting.startsAt} className={styles.meetingDate}>
-                      {formatMeetingDate(meeting.startsAt)}
-                    </time>
-                    <span className={styles.meetingWho}>
-                      <span className={styles.meetingName}>{meeting.tutorName}</span>
-                      <span className={styles.meetingSubject}> · {meeting.subject}</span>
-                    </span>
-                    <span className={`${styles.meetingStatus} ${status.className}`}>
-                      <Icon size={16} aria-hidden="true" />
-                      {status.label}
-                    </span>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        ) : (
-          <div className={styles.meetingsEmpty}>
-            <p>
-              Nie masz jeszcze zaplanowanych spotkań. Wyszukaj korepetytora i wybierz wolny
-              termin w jego kalendarzu.
+      <section className={styles.how} aria-labelledby="how-heading">
+        <h2 id="how-heading" className={styles.howTitle}>
+          Jak umówić zajęcia
+        </h2>
+        <ol className={styles.steps}>
+          <li className={styles.step}>
+            <span className={styles.stepNumber} aria-hidden="true">1</span>
+            <h3 className={styles.stepTitle}>Znajdź korepetytora</h3>
+            <p className={styles.stepText}>
+              Wpisz przedmiot albo przejrzyj pełną listę i porównaj stawki.
             </p>
-            <button type="button" className={styles.emptyLink} onClick={focusSearch}>
-              Wyszukaj korepetytora
-            </button>
-          </div>
-        )}
+          </li>
+          <li className={styles.step}>
+            <span className={styles.stepNumber} aria-hidden="true">2</span>
+            <h3 className={styles.stepTitle}>Wybierz wolny termin</h3>
+            <p className={styles.stepText}>
+              W kalendarzu korepetytora wolne godziny są podświetlone.
+            </p>
+          </li>
+          <li className={styles.step}>
+            <span className={styles.stepNumber} aria-hidden="true">3</span>
+            <h3 className={styles.stepTitle}>Wyślij prośbę</h3>
+            <p className={styles.stepText}>
+              Korepetytor potwierdza spotkanie, a odpowiedź od razu widzisz u siebie.
+            </p>
+          </li>
+        </ol>
       </section>
     </div>
   )
