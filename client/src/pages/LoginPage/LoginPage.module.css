@@ -78,6 +78,20 @@
   border-color: var(--accent);
 }
 
+.textInput[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.error {
+  padding: 10px 14px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-m);
+  background-color: var(--danger-soft);
+  color: var(--danger);
+  font-size: var(--fs-s);
+  font-weight: 600;
+}
+
 .buttons {
   display: flex;
   flex-direction: column;
@@ -85,6 +99,10 @@
 }
 
 .primaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   min-height: var(--control-h);
   padding: 0 20px;
   border-radius: var(--radius-m);
@@ -98,30 +116,51 @@
   transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
-.primaryButton:hover {
+.primaryButton:hover:not(:disabled) {
   background-color: var(--accent-hover);
 }
 
-.primaryButton:active,
-.secondaryButton:active {
+.primaryButton:active:not(:disabled) {
   transform: translateY(1px);
 }
 
-.secondaryButton {
-  min-height: var(--control-h);
-  padding: 0 20px;
-  border-radius: var(--radius-m);
-  border: 1px solid var(--border-strong);
-  background-color: var(--surface);
-  color: var(--text);
-  font-size: var(--fs-m);
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.15s ease;
+.primaryButton:disabled {
+  opacity: 0.75;
+  cursor: progress;
 }
 
-.secondaryButton:hover {
-  border-color: var(--text);
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.switch {
+  text-align: center;
+  font-size: var(--fs-s);
+  color: var(--text-muted);
+}
+
+.switchLink {
+  display: inline-block;
+  padding: 10px 4px;
+  border-radius: var(--radius-s);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.switchLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .backLink {

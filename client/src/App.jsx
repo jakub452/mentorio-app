@@ -6,6 +6,7 @@ import UserPage from './pages/UserPage/UserPage'
 import RequestFormPage from './pages/RequestFormPage/RequestFormPage'
 import TeacherPage from './pages/TeacherPage/TeacherPage'
 import LoginPage from './pages/LoginPage/LoginPage'
+import RegisterPage from './pages/RegisterPage/RegisterPage'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage'
 import { getTutors } from './api/tutorsApi'
 
@@ -52,6 +53,7 @@ function App() {
         <Route path="/zgloszenia" element={<TeacherPage />} />
         <Route path="/zgloszenia/:id" element={<TeacherPage />} />
         <Route path="/logowanie" element={<LoginPage setLogged={setLogged} setEmail={setEmail} />} />
+        <Route path="/rejestracja" element={<RegisterPage />} />
 
         <Route path="/home" element={<Navigate to="/korepetytorzy" replace />} />
         <Route path="/login" element={<Navigate to="/logowanie" replace />} />
