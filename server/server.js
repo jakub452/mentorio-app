@@ -1,11 +1,12 @@
 import e from "express";
 import { pool } from "./db.js";
-import { router } from "./auth/routes/register.js";
-
+import { router as registerRouter } from "./auth/routes/register.js";
+import { router as loginRouter } from "./auth/routes/login.js";
 const app = e();
 
 app.use(e.json({ limit: '10kb' }));
-app.use('/api/auth', router);
+app.use('/api/auth', registerRouter);
+app.use('/api/auth', loginRouter);
 
 app.get('/api/hello', (req, res) => {
     res.json({ message: 'hello', ok: true });

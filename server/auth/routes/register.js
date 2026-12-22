@@ -32,12 +32,12 @@ router.post('/register', async (req, res) => {
             'INSERT INTO users (email, name, password_hash, role) VALUES ($1, $2, $3, $4) RETURNING id, email, name, role',
             [cleanEmail, cleanName, hash, role]
         )
-        res.status(201).json({ ok: true, user: rows[0] });
+        return res.status(201).json({ ok: true, user: rows[0] });
     } catch (err) {
         if(err.code === '23505'){
             return res.status(409).json({ ok: false, error: 'Email juz istnieje' })
         }
         console.error(err.message)
-        res.status(500).json({ ok: false, error: 'Wystąpił błąd podczas rejestracji' });
+        return res.status(500).json({ ok: false, error: 'Wystąpił błąd podczas rejestracji' });
     }
 })
