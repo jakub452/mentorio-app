@@ -21,6 +21,7 @@ export async function verifyPassword(pass, stored) {
     const [, storedN, storedR, storedP, saltB64, hashB64] = parts;
     const salt = Buffer.from(saltB64, 'base64');
     const expected = Buffer.from(hashB64, 'base64');
+    if (expected.length !== KEYLEN) return false;
 
     const actual = await scryptAsync(pass.normalize('NFC'), salt, expected.length, {
         N: Number(storedN),

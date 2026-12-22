@@ -1,9 +1,11 @@
 import e from "express";
 import { pool } from "./db.js";
+import { router } from "./auth/routes/register.js";
 
 const app = e();
 
 app.use(e.json({ limit: '10kb' }));
+app.use('/api/auth', router);
 
 app.get('/api/hello', (req, res) => {
     res.json({ message: 'hello', ok: true });
@@ -56,5 +58,7 @@ app.get('/api/slots/:id', async (req, res) => {
     }
 });
 
+
+
 const port = process.env.PORT || 3000;
-app.listen(port, '127.0.0.1', () => console.log(`Serwer działa na http://localhost:${port} test: http://localhost:${port}/api/hello`));
+app.listen(port, '127.0.0.1', () => console.log(`Serwer działa http://localhost:${port}/api/hello`));

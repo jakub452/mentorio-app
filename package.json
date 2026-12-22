@@ -14,7 +14,7 @@
     "url": "git+https://github.com/jakub452/mentorio-app.git"
   },
   "keywords": [],
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/jakub452/mentorio-app/issues"
   },
