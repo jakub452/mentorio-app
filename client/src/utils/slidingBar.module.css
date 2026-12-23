@@ -1,17 +1,28 @@
-.bar {
+.bar,
+.barBottom {
   position: relative;
 }
 
-.bar::after {
+.bar::after,
+.barBottom::after {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
-  width: 4px;
-  height: var(--bar-h, 0);
-  transform: translateY(var(--bar-y, 0));
   opacity: var(--bar-o, 0);
   background-color: var(--accent);
   pointer-events: none;
-  transition: transform 0.12s ease-out, height 0.12s ease-out, opacity 0.1s ease-out;
+  transition: transform 0.12s ease-out, width 0.12s ease-out, height 0.12s ease-out, opacity 0.1s ease-out;
+}
+
+.bar::after {
+  width: 4px;
+  height: var(--bar-h, 0);
+  transform: translateY(var(--bar-y, 0));
+}
+
+.barBottom::after {
+  width: var(--bar-w, 0);
+  height: 2px;
+  transform: translate(var(--bar-x, 0), calc(var(--bar-y, 0px) + var(--bar-h, 0px) - 2px));
 }

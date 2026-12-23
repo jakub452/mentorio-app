@@ -3,7 +3,6 @@ import { Navigate, Route, Routes, useLocation } from 'react-router'
 import Layout from './components/Layout/Layout'
 import StartPage from './pages/StartPage/StartPage'
 import UserPage from './pages/UserPage/UserPage'
-import RequestFormPage from './pages/RequestFormPage/RequestFormPage'
 import TeacherPage from './pages/TeacherPage/TeacherPage'
 import LoginPage from './pages/LoginPage/LoginPage'
 import RegisterPage from './pages/RegisterPage/RegisterPage'
@@ -47,15 +46,14 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<StartPage />} />
-        <Route path="/korepetytorzy/:id?" element={<UserPage />} />
-        <Route path="/formularz" element={<RequestFormPage auth={auth} />} />
-        <Route path="/formularz/:id" element={<RequestFormPage auth={auth} />} />
+        <Route path="/korepetytorzy/:id?" element={<UserPage auth={auth} />} />
         <Route path="/zgloszenia" element={<TeacherPage />} />
         <Route path="/zgloszenia/:id" element={<TeacherPage />} />
         <Route path="/logowanie" element={<LoginPage setLogged={setLogged} setEmail={setEmail} />} />
         <Route path="/rejestracja" element={<RegisterPage />} />
 
         <Route path="/home" element={<Navigate to="/korepetytorzy" replace />} />
+        <Route path="/formularz/:id?" element={<Navigate to="/korepetytorzy" replace />} />
         <Route path="/login" element={<Navigate to="/logowanie" replace />} />
 
         <Route path="*" element={<NotFoundPage />} />

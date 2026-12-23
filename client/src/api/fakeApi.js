@@ -19,7 +19,4 @@ export const tutors = rawTutors.map((tutor) => ({
 
 export const fakeApi = tutors
 
-export const getTutorById = (id) =>
-  tutors.find((tutor) => String(tutor.id) === String(id)) ?? null
-
 export const getMyMeetings = () => rawMeetings

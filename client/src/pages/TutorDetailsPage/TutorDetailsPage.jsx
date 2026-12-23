@@ -1,16 +1,24 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { ArrowLeft, Mail } from 'lucide-react'
 import TutorAvatar from '../../components/TutorAvatar/TutorAvatar'
 import Calendar from '../../components/Calendar/Calendar'
 import { formatDayLabel, formatTimeValue } from '../../components/Calendar/format'
+import TutorRequest from './TutorRequest/TutorRequest'
 import styles from './TutorDetailsPage.module.css'
 import { getTutorById } from '../../api/tutorsApi'
 
-const TutorDetailsPage = ({ id }) => {
-  const { search } = useLocation()
+const TutorDetailsPage = ({ id, auth }) => {
+  const navigate = useNavigate()
+  const { pathname, search, state } = useLocation()
+  const draft = state?.draft
   const [tutor, setTutor] = useState()
-  const [selectedDate, setSelectedDate] = useState(null)
+  const [selection, setSelection] = useState(() =>
+    draft ? { tutorId: String(id), date: draft.selectedDate } : null
+  )
+  const [requestTutorId, setRequestTutorId] = useState(() =>
+    draft && auth.logged ? String(id) : null
+  )
   const listUrl = `/korepetytorzy${search}`
 
   useEffect(() => {
@@ -19,7 +27,6 @@ const TutorDetailsPage = ({ id }) => {
       .then((data) => {
         if (ignore) return
         setTutor(data)
-        setSelectedDate(null)
       })
       .catch((err) => {
         console.error(err)
@@ -52,9 +59,25 @@ const TutorDetailsPage = ({ id }) => {
   }
 
   const isFree = tutor.price === 0
-  const formUrl = selectedDate
-    ? `/formularz/${tutor.id}?day=${selectedDate.day}&time=${selectedDate.time}`
-    : `/formularz/${tutor.id}`
+  const tutorId = String(tutor.id)
+  const selectedDate = selection?.tutorId === tutorId ? selection.date : null
+  const setSelectedDate = (date) => setSelection({ tutorId, date })
+
+  const openRequest = () => {
+    if (!auth.logged) {
+      navigate('/logowanie', {
+        state: { from: `/korepetytorzy/${tutorId}${search}`, draft: { selectedDate } },
+      })
+      return
+    }
+    setRequestTutorId(tutorId)
+  }
+
+  const closeRequest = (submitted) => {
+    setRequestTutorId(null)
+    if (submitted) setSelection(null)
+    if (draft) navigate(`${pathname}${search}`, { replace: true, state: null })
+  }
 
   return (
     <div className={styles.page}>
@@ -124,16 +147,30 @@ const TutorDetailsPage = ({ id }) => {
               'Nie wybrano terminu'
             )}
           </p>
-          <Link to={formUrl} className={styles.primaryButton}>
+          <button
+            type="button"
+            className={styles.primaryButton}
+            onClick={openRequest}
+          >
             <Mail size={20} />
             Poproś o spotkanie
-          </Link>
+          </button>
           <Link to={listUrl} className={`${styles.secondaryButton} ${styles.backLink}`}>
             <ArrowLeft size={18} />
             Wróć do listy
           </Link>
         </footer>
       </article>
+
+      {requestTutorId === tutorId && (
+        <TutorRequest
+          key={tutorId}
+          tutor={tutor}
+          selectedDate={selectedDate}
+          setSelectedDate={setSelectedDate}
+          onClose={closeRequest}
+        />
+      )}
     </div>
   )
 }

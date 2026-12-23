@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import styles from './RegisterPage.module.css'
 import { useRef, useState } from 'react'
 import { register } from '../../api/authApi'
@@ -7,6 +7,7 @@ import { handleError } from '../../utils/handleError'
 
 const RegisterPage = () => {
   const navigate = useNavigate()
+  const location = useLocation()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -41,7 +42,7 @@ const RegisterPage = () => {
     setSending(true)
     try {
       await register(email, name, password, role)
-      navigate('/login', { replace: true })
+      navigate('/logowanie', { replace: true, state: location.state })
       return
     } catch (err) {
       setError(err.message)
@@ -136,7 +137,7 @@ const RegisterPage = () => {
 
         <p className={styles.switch}>
           Masz już konto?{' '}
-          <Link to="/logowanie" className={styles.switchLink}>
+          <Link to="/logowanie" state={location.state} className={styles.switchLink}>
             Zaloguj się
           </Link>
         </p>

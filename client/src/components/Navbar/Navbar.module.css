@@ -67,32 +67,11 @@
 }
 
 .nav {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 0;
   flex-wrap: wrap;
   margin-right: auto;
-}
-
-.nav::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 2px;
-  width: var(--bar-w, 0);
-  transform: translateX(var(--bar-x, 0));
-  opacity: var(--bar-o, 0);
-  background-color: var(--accent);
-  pointer-events: none;
-  transition: transform 0.12s ease-out, width 0.12s ease-out, opacity 0.1s ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav::after {
-    transition: none;
-  }
 }
 
 .navLink {

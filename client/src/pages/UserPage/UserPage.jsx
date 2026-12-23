@@ -7,7 +7,7 @@ import { barHandlers, useSlidingBar } from '../../utils/useSlidingBar'
 import bar from '../../utils/slidingBar.module.css'
 import styles from './UserPage.module.css'
 
-const UserPage = () => {
+const UserPage = ({ auth }) => {
   const { id } = useParams()
   const [searchParams, setSearchParams] = useSearchParams()
 
@@ -154,7 +154,7 @@ const UserPage = () => {
 
         {activeId && (
           <section className={styles.detailsPanel} aria-label="Szczegóły korepetytora">
-            <TutorDetailsPage id={activeId} />
+            <TutorDetailsPage id={activeId} auth={auth} />
           </section>
         )}
       </div>

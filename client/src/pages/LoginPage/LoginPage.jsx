@@ -124,7 +124,7 @@ const LoginPage = ({ setLogged, setEmail }) => {
 
         <p className={styles.switch}>
           Nie masz konta?{' '}
-          <Link to="/rejestracja" className={styles.switchLink}>
+          <Link to="/rejestracja" state={location.state} className={styles.switchLink}>
             Załóż konto
           </Link>
         </p>

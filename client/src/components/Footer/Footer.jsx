@@ -16,7 +16,6 @@ const Footer = ({ auth }) => {
         <nav className={styles.links} aria-label="Nawigacja w stopce">
           <Link to="/" className={styles.link}>Start</Link>
           <Link to="/korepetytorzy" className={styles.link}>Korepetytorzy</Link>
-          <Link to="/formularz" className={styles.link}>Umów spotkanie</Link>
           {auth.logged === 'teacher' && <Link to="/zgloszenia" className={styles.link}>Panel nauczyciela</Link>}
           {!auth.logged ? <Link to="/logowanie" className={styles.link}>Logowanie</Link> : <Link className={styles.link} to="/" onClick={() => {
             localStorage.removeItem('logged')
