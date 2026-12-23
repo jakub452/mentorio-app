@@ -1,21 +1,68 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import styles from './RegisterPage.module.css'
+import { useRef, useState } from 'react'
+import { register } from '../../api/authApi'
+import { handleError } from '../../utils/handleError'
+
 
 const RegisterPage = () => {
+  const navigate = useNavigate()
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [role, setRole] = useState('user')
+  const [error, setError] = useState('')
+  const [sending, setSending] = useState(false)
+  const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+  const emailRef = useRef()
+  const passRef = useRef()
+
+  const handleRegister = async (e) => {
+    e.preventDefault()
+    if (sending) return
+    setError('')
+    if (!password || !email || !name) {
+      handleError(passRef, "Wpisano niewłaściwe dane")
+      passRef.current.focus()
+      return
+    }
+
+    if (!emailRegEx.test(email.trim())) {
+      handleError(emailRef, "Wpisano niewłaściwy email")
+      emailRef.current.focus()
+      return
+    }
+    if(password.length < 8 || password.length > 128){
+      handleError(passRef, "Wpisano niewłaściwe hasło")
+      passRef.current.focus()
+      return
+    }
+
+    setSending(true)
+    try {
+      await register(email, name, password, role)
+      navigate('/login', { replace: true })
+      return
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setSending(false)
+    }
+  }
   return (
     <div className={styles.wrapper}>
-      <form className={styles.card} onSubmit={(e) => e.preventDefault()} noValidate>
+      <form className={styles.card} onSubmit={handleRegister} onChange={() => setError('')} noValidate>
         <h1 className={styles.title}>Załóż konto</h1>
         <p className={styles.subtitle}>Wybierz, kim jesteś, i podaj swoje dane.</p>
 
         <fieldset className={styles.roles}>
           <legend className={styles.label}>Zakładam konto jako</legend>
           <label className={styles.role}>
-            <input type="radio" name="role" value="user" defaultChecked />
+            <input type="radio" name="role" value="user" defaultChecked onChange={(e) => setRole(e.target.value)} />
             Uczeń
           </label>
           <label className={styles.role}>
-            <input type="radio" name="role" value="teacher" />
+            <input type="radio" name="role" value="teacher" onChange={(e) => setRole(e.target.value)} />
             Korepetytor
           </label>
         </fieldset>
@@ -32,6 +79,7 @@ const RegisterPage = () => {
             className={styles.textInput}
             autoComplete="name"
             required
+            onChange={(e) => setName(e.target.value)}
           />
         </div>
 
@@ -47,6 +95,8 @@ const RegisterPage = () => {
             className={styles.textInput}
             autoComplete="email"
             required
+            ref={emailRef}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </div>
 
@@ -63,15 +113,24 @@ const RegisterPage = () => {
             autoComplete="new-password"
             aria-describedby="register-password-hint"
             required
+            ref={passRef}
+            onChange={(e) => setPassword(e.target.value)}
           />
           <p id="register-password-hint" className={styles.hint}>
             Od 8 do 128 znaków
           </p>
         </div>
 
+        {error && (
+          <p role="alert" className={styles.error}>
+            {error}
+          </p>
+        )}
+
         <div className={styles.buttons}>
-          <button type="submit" className={styles.primaryButton}>
-            Załóż konto
+          <button type="submit" disabled={sending} className={styles.primaryButton}>
+            {sending && <span className={styles.spinner} aria-hidden="true" />}
+            {sending ? 'Zakładanie konta…' : 'Załóż konto'}
           </button>
         </div>
 

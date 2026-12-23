@@ -63,7 +63,7 @@ const Hamburger = ({ isVisible, setIsVisible, auth }) => {
             setLogged(null)
             setEmail(null)
             setIsVisible(false)
-            navigate('/')
+            navigate('/login')
           }}
         >
           <LogOut size={16} /> Wyloguj
